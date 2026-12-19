@@ -13,6 +13,9 @@
   "scripts": {
     "zen-tweaks-caret.uc.js": {
       "include": ["chrome://browser/content/browser.xhtml"]
+    },
+    "zen-tweaks-ctrltab.uc.js": {
+      "include": ["chrome://browser/content/browser.xhtml"]
     }
   },
   "preferences": "preferences.json",
