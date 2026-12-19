@@ -208,12 +208,10 @@
   justify-content: center;
 }
 
-/* ---- Scrim: dims and blurs the page behind ---- */
 #zen-tweaks-ctrltab .zen-tweaks-ctrltab-scrim {
   position: absolute;
   inset: 0;
-  background: color-mix(in srgb, var(--zen-colors-primary, Canvas) 35%, transparent);
-  backdrop-filter: blur(calc(var(--zen-tweaks-ctrltab-blur) * 0.4));
+  background: color-mix(in srgb, var(--zen-colors-primary, Canvas) 20%, transparent);
   opacity: 0;
   transition: opacity var(--zen-tweaks-ctrltab-duration) var(--zen-tweaks-ctrltab-easing);
 }
@@ -234,7 +232,7 @@
     var(--zen-colors-primary, Canvas) var(--zen-tweaks-ctrltab-surface-mix),
     transparent
   );
-  backdrop-filter: blur(var(--zen-tweaks-ctrltab-blur)) saturate(1.4);
+    backdrop-filter: blur(var(--zen-tweaks-ctrltab-blur));
   box-shadow: 0 24px 60px -16px color-mix(in srgb, var(--zen-colors-border, currentColor) 60%, transparent);
   will-change: transform, opacity;
 
@@ -393,6 +391,8 @@
 
 #zen-tweaks-ctrltab[zen-tweaks-ctrltab-layout="list"] .zen-tweaks-ctrltab-highlight {
   border-radius: 9px;
+  border-color: transparent;
+  background: color-mix(in srgb, currentColor 13%, transparent);
 }
 
 #zen-tweaks-ctrltab[zen-tweaks-ctrltab-layout="list"] .zen-tweaks-ctrltab-info {
