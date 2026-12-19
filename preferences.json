@@ -1,0 +1,69 @@
+[
+    {
+        "property": "zen-tweaks-caret-enabled",
+        "label": "Caret: Custom caret (Default: On)",
+        "type": "dropdown",
+        "placeholder": "Default",
+        "defaultValue": "on",
+        "options": [
+            { "label": "On", "value": "on" },
+            { "label": "Off", "value": "off" }
+        ]
+    },
+    {
+        "property": "zen-tweaks-caret-shape",
+        "label": "Caret: Shape (Default: Line)",
+        "type": "dropdown",
+        "placeholder": "Default",
+        "defaultValue": "line",
+        "options": [
+            { "label": "Line (default)", "value": "line" },
+            { "label": "Block", "value": "block" },
+            { "label": "Underline", "value": "underline" },
+            { "label": "Outline", "value": "outline" }
+        ]
+    },
+    {
+        "property": "zen-tweaks-caret-thickness",
+        "label": "Caret: Thickness (Default: 2px)",
+        "type": "dropdown",
+        "placeholder": "Default",
+        "defaultValue": "2px",
+        "options": [
+            { "label": "1px", "value": "1px" },
+            { "label": "2px", "value": "2px" },
+            { "label": "3px", "value": "3px" },
+            { "label": "4px", "value": "4px" },
+            { "label": "5px", "value": "5px" },
+            { "label": "6px", "value": "6px" },
+            { "label": "7px", "value": "7px" },
+            { "label": "8px", "value": "8px" }
+        ]
+    },
+    {
+        "property": "zen-tweaks-caret-color-source",
+        "label": "Caret: Color (Default: Zen accent)",
+        "type": "dropdown",
+        "placeholder": "Default",
+        "defaultValue": "accent",
+        "options": [
+            { "label": "Zen accent color", "value": "accent" },
+            { "label": "Text color", "value": "text" },
+            { "label": "Custom (see README)", "value": "custom" }
+        ]
+    },
+    {
+        "property": "zen-tweaks-caret-glide",
+        "label": "Caret: Glide speed (Default: Normal)",
+        "type": "dropdown",
+        "placeholder": "Default",
+        "defaultValue": "120ms",
+        "options": [
+            { "label": "Off", "value": "0ms" },
+            { "label": "Fast", "value": "80ms" },
+            { "label": "Normal", "value": "120ms" },
+            { "label": "Slow", "value": "200ms" },
+            { "label": "Floaty", "value": "320ms" }
+        ]
+    }
+]
