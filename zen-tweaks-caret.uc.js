@@ -1,6 +1,6 @@
 // Zen Tweaks: caret
 // Draws a custom caret over any focused single-line text field in the browser
-// window (and inside popup panels), and glides it between characters.
+// window (and inside popup panels and popovers), and glides it between characters.
 // Look, color and speed come from CSS variables set in chrome.css, which
 // are driven by the Sine preferences. Read each frame, so changes apply live
 // as long as Sine updates the preference attributes live.
@@ -60,11 +60,14 @@
         anchor.appendChild(caret);
     }
 
-    // A field inside a popup needs the caret inside that popup,
-    // or the popup would be drawn on top of it.
+    // A field inside a popup panel or an open popover (like the floating urlbar)
+    // needs the caret inside it, or the top layer would draw over the caret.
     function findHost(el) {
         for (let n = el; n; n = n.parentElement || n.getRootNode().host) {
             if (n.localName === "panel") return n;
+            try {
+                if (n.matches(":popover-open")) return n;
+            } catch (e) {}
         }
         return root;
     }
@@ -73,6 +76,17 @@
         host = h;
         anchor.dataset.host = h === root ? "window" : "popup";
         if (anchor.parentNode !== h) h.appendChild(anchor);
+    }
+
+    // Moves the caret into a new host without gliding from the old spot.
+    function rehost(h) {
+        attach(h);
+        lastKey = "";
+        checked = false;
+        caret.classList.add(`${NAME}-instant`);
+        requestAnimationFrame(() =>
+            requestAnimationFrame(() => caret && caret.classList.remove(`${NAME}-instant`))
+        );
     }
 
     function grab(el) {
@@ -126,6 +140,17 @@
         if (!isEnabled() || !field.isConnected) {
             release();
             return;
+        }
+
+        // The host can change while typing, for example when the urlbar
+        // becomes a popover. Move the caret along with it.
+        const h = findHost(field);
+        if (h !== host) {
+            if (failedHosts.has(h)) {
+                release();
+                return;
+            }
+            rehost(h);
         }
 
         const rect = field.getBoundingClientRect();
