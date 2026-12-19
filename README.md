@@ -89,4 +89,4 @@ setTimeout(()=>{let e=document.activeElement;while(e?.shadowRoot?.activeElement)
 
 ## License
 
-Choose a license and add a `LICENSE` file.
+Released under the [MIT License](LICENSE).
