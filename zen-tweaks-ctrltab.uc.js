@@ -21,7 +21,9 @@
 
   // Behaviour constants (not user settings).
   const SHOW_DELAY_MS = 130; // quick Ctrl+Tab taps switch without flashing the panel
-  const THUMB_WIDTH = 520; // px, thumbnail capture width
+  const MIN_CAPTURE_WIDTH = 320; // px, smallest thumbnail capture
+  const MAX_CAPTURE_WIDTH = 1600; // px, largest thumbnail capture
+  const CAPTURE_QUALITY = 0.92;
   const PRELOAD_RADIUS = 6; // capture thumbnails this many tabs around the selection
   const WHEEL_THROTTLE_MS = 70;
   const MAX_STAGGER_STEPS = 14; // entrance stagger stops growing after this many items
@@ -92,6 +94,8 @@
     #index = 0;
 
     #thumbs = new Map(); // tab -> blob URL
+    #thumbWidths = new Map(); // tab -> capture width in px
+    #needWidth = 0; // capture width wanted for the current layout
     #tried = new Set();
     #needsFresh = new Set();
     #pumping = false;
@@ -139,6 +143,7 @@
         URL.revokeObjectURL(url);
       }
       this.#thumbs.clear();
+      this.#thumbWidths.clear();
       try {
         if (this.#root?.matches(":popover-open")) {
           this.#root.hidePopover();
@@ -235,6 +240,7 @@
         URL.revokeObjectURL(url);
         this.#thumbs.delete(tab);
       }
+      this.#thumbWidths.delete(tab);
       if (!this.#open) {
         return;
       }
@@ -261,9 +267,13 @@
     // -------------------------------------------------------------------------
     // Session: open / show / hide / close
     // -------------------------------------------------------------------------
+    // Only tabs that are loaded: unopened essentials and asleep tabs carry the
+    // "pending" attribute and are left out.
     #collectTabs() {
       const source = gBrowser.visibleTabs ?? Array.from(gBrowser.tabs);
-      const tabs = source.filter(tab => !tab.closing);
+      const tabs = source.filter(
+        tab => !tab.closing && !tab.hasAttribute("pending")
+      );
       if (getStr(PREF_SORT, "recent") === "recent") {
         tabs.sort((a, b) => (b.lastAccessed || 0) - (a.lastAccessed || 0));
       }
@@ -284,6 +294,7 @@
       this.#gen++;
       this.#tried = new Set();
       this.#needsFresh = new Set([gBrowser.selectedTab]);
+      this.#needWidth = 0;
       clearTimeout(this.#hideTimer);
       this.#render();
       this.#showTimer = setTimeout(() => this.#show(), SHOW_DELAY_MS);
@@ -309,6 +320,7 @@
         return;
       }
       this.#placeInstantly();
+      this.#needWidth = this.#computeCaptureWidth();
       void root.offsetWidth; // commit the start state so the transition runs
       root.classList.add(C("open"));
       this.#pump(this.#gen);
@@ -447,7 +459,10 @@
       root.append(scrim, surface);
     }
 
+    // List items: icon + title row. Card items: thumbnail with an icon badge,
+    // and a caption (title + host) that only the selected card shows.
     #buildItem(tab, i) {
+      const cards = this.#layout === "cards";
       const item = el("div", "item");
       item.setAttribute("role", "option");
       item.setAttribute("aria-selected", i === this.#index ? "true" : "false");
@@ -457,32 +472,53 @@
       }
 
       const iconSrc = this.#iconFor(tab);
-
-      const thumb = el("div", "thumb");
-      const thumbImg = el("img", "thumb-img");
-      thumbImg.alt = "";
-      const thumbIcon = el("img", "thumb-icon");
-      thumbIcon.alt = "";
-      if (iconSrc) {
-        thumbIcon.src = iconSrc;
-      }
-      thumb.append(thumbImg, thumbIcon);
-
       const info = el("div", "info");
-      const icon = el("img", "icon");
-      icon.alt = "";
-      if (iconSrc) {
-        icon.src = iconSrc;
-      }
       const text = el("div", "text");
       const title = el("div", "title");
       title.textContent = tab.label || "New Tab";
-      const sub = el("div", "sub");
-      sub.textContent = this.#hostFor(tab);
-      text.append(title, sub);
-      info.append(icon, text);
+      text.append(title);
 
-      item.append(thumb, info);
+      if (cards) {
+        const media = el("div", "media");
+        const thumb = el("div", "thumb");
+        const thumbImg = el("img", "thumb-img");
+        thumbImg.alt = "";
+        const thumbIcon = el("img", "thumb-icon");
+        thumbIcon.alt = "";
+        if (iconSrc) {
+          thumbIcon.src = iconSrc;
+        }
+        thumb.append(thumbImg, thumbIcon);
+
+        const badge = el("div", "badge");
+        const badgeImg = el("img", "badge-img");
+        badgeImg.alt = "";
+        if (iconSrc) {
+          badgeImg.src = iconSrc;
+        }
+        badge.append(badgeImg);
+        media.append(thumb, badge);
+
+        const sub = el("div", "sub");
+        sub.textContent = this.#hostFor(tab);
+        text.append(sub);
+        info.append(text);
+        item.append(media, info);
+
+        const url = this.#thumbs.get(tab);
+        if (url) {
+          thumbImg.src = url;
+          item.classList.add(C("has-thumb"));
+        }
+      } else {
+        const icon = el("img", "icon");
+        icon.alt = "";
+        if (iconSrc) {
+          icon.src = iconSrc;
+        }
+        info.append(icon, text);
+        item.append(info);
+      }
 
       item.addEventListener("click", () => {
         this.#index = i;
@@ -494,12 +530,6 @@
           this.#select(i, { scroll: false });
         }
       });
-
-      const url = this.#thumbs.get(tab);
-      if (url) {
-        thumbImg.src = url;
-        item.classList.add(C("has-thumb"));
-      }
       return item;
     }
 
@@ -677,6 +707,28 @@
       }
     }
 
+    #aspectRatio() {
+      const rect = gBrowser.selectedBrowser?.getBoundingClientRect();
+      return rect && rect.height ? rect.width / rect.height : 16 / 10;
+    }
+
+    // Capture at the size the thumbnail is actually drawn (times the display
+    // scale), enough to cover its frame, so nothing is upscaled and blurry.
+    #computeCaptureWidth() {
+      const dpr = this.#win.devicePixelRatio || 1;
+      const target =
+        this.#layout === "list"
+          ? this.#preview?.frame
+          : this.#items[0]?.querySelector(`.${C("thumb")}`);
+      const cssW = target?.offsetWidth || 0;
+      const cssH = target?.offsetHeight || 0;
+      const wanted = Math.max(cssW * dpr, cssH * dpr * this.#aspectRatio());
+      return Math.min(
+        Math.max(Math.round(wanted), MIN_CAPTURE_WIDTH),
+        MAX_CAPTURE_WIDTH
+      );
+    }
+
     #nextToCapture() {
       const n = this.#tabs.length;
       const radius = Math.min(PRELOAD_RADIUS, n);
@@ -691,7 +743,9 @@
           ) {
             continue;
           }
-          if (!this.#thumbs.has(tab) || this.#needsFresh.has(tab)) {
+          const tooSmall =
+            (this.#thumbWidths.get(tab) || 0) < this.#needWidth * 0.9;
+          if (!this.#thumbs.has(tab) || this.#needsFresh.has(tab) || tooSmall) {
             return tab;
           }
         }
@@ -705,13 +759,14 @@
       if (!browser || !pageThumbs) {
         return;
       }
-      const rect = gBrowser.selectedBrowser?.getBoundingClientRect();
-      const ratio = rect && rect.height ? rect.width / rect.height : 16 / 10;
+      const width = this.#needWidth || 640;
       const canvas = document.createElement("canvas");
-      canvas.width = THUMB_WIDTH;
-      canvas.height = Math.round(THUMB_WIDTH / ratio);
+      canvas.width = width;
+      canvas.height = Math.round(width / this.#aspectRatio());
       await pageThumbs.captureToCanvas(browser, canvas, { fullViewport: true });
-      const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+      const blob = await new Promise(resolve =>
+        canvas.toBlob(resolve, "image/webp", CAPTURE_QUALITY)
+      );
       if (!blob) {
         return;
       }
@@ -720,6 +775,7 @@
         URL.revokeObjectURL(old);
       }
       this.#thumbs.set(tab, URL.createObjectURL(blob));
+      this.#thumbWidths.set(tab, width);
     }
 
     async #pump(gen) {
