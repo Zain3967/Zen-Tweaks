@@ -1,0 +1,412 @@
+/* ==========================================================================
+   Tweak 2: Ctrl+Tab switcher  (zen-tweaks-ctrltab)
+   Paste this whole section into chrome.css, before the closing notes of your
+   last section, keeping each tweak's off switch at the end of its own section.
+   Colors come only from Zen variables; nothing is hard-coded.
+   ========================================================================== */
+
+/* Defaults, tuned from one place */
+:root {
+  --zen-tweaks-ctrltab-duration: 280ms;
+  --zen-tweaks-ctrltab-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --zen-tweaks-ctrltab-spring: cubic-bezier(0.34, 1.35, 0.64, 1);
+  --zen-tweaks-ctrltab-stagger: 20ms;
+  --zen-tweaks-ctrltab-blur: 28px;
+  --zen-tweaks-ctrltab-radius: 22px;
+  --zen-tweaks-ctrltab-item-radius: 12px;
+  --zen-tweaks-ctrltab-surface-mix: 62%;
+}
+
+/* Animation level (preference: zen-tweaks-ctrltab-animation) */
+:root:has([zen-tweaks-ctrltab-animation="reduced"]) {
+  --zen-tweaks-ctrltab-duration: 120ms;
+  --zen-tweaks-ctrltab-stagger: 0ms;
+  --zen-tweaks-ctrltab-spring: var(--zen-tweaks-ctrltab-easing);
+}
+
+:root:has([zen-tweaks-ctrltab-animation="off"]) {
+  --zen-tweaks-ctrltab-duration: 0ms;
+  --zen-tweaks-ctrltab-stagger: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --zen-tweaks-ctrltab-duration: 120ms;
+    --zen-tweaks-ctrltab-stagger: 0ms;
+    --zen-tweaks-ctrltab-spring: var(--zen-tweaks-ctrltab-easing);
+  }
+}
+
+/* ---- Overlay root: a manual popover covering the window (top layer) ---- */
+#zen-tweaks-ctrltab {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+  color: var(--zen-colors-primary-foreground, CanvasText);
+}
+
+#zen-tweaks-ctrltab:popover-open {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- Scrim: dims and blurs the page behind ---- */
+#zen-tweaks-ctrltab .zen-tweaks-ctrltab-scrim {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--zen-colors-primary, Canvas) 35%, transparent);
+  backdrop-filter: blur(calc(var(--zen-tweaks-ctrltab-blur) * 0.4));
+  opacity: 0;
+  transition: opacity var(--zen-tweaks-ctrltab-duration) var(--zen-tweaks-ctrltab-easing);
+}
+
+#zen-tweaks-ctrltab.zen-tweaks-ctrltab-open .zen-tweaks-ctrltab-scrim {
+  opacity: 1;
+}
+
+/* ---- Surface: the frosted panel ---- */
+#zen-tweaks-ctrltab .zen-tweaks-ctrltab-surface {
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: var(--zen-tweaks-ctrltab-radius);
+  border: 1px solid color-mix(in srgb, var(--zen-colors-border, currentColor) 70%, transparent);
+  background: color-mix(
+    in srgb,
+    var(--zen-colors-primary, Canvas) var(--zen-tweaks-ctrltab-surface-mix),
+    transparent
+  );
+  backdrop-filter: blur(var(--zen-tweaks-ctrltab-blur)) saturate(1.4);
+  box-shadow: 0 24px 60px -16px color-mix(in srgb, var(--zen-colors-border, currentColor) 60%, transparent);
+  will-change: transform, opacity;
+
+  /* Exit: quicker, no overshoot */
+  opacity: 0;
+  transform: translateY(10px) scale(0.975);
+  transition:
+    opacity calc(var(--zen-tweaks-ctrltab-duration) * 0.7) var(--zen-tweaks-ctrltab-easing),
+    transform calc(var(--zen-tweaks-ctrltab-duration) * 0.7) var(--zen-tweaks-ctrltab-easing);
+}
+
+/* Enter: spring */
+#zen-tweaks-ctrltab.zen-tweaks-ctrltab-open .zen-tweaks-ctrltab-surface {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--zen-tweaks-ctrltab-duration) var(--zen-tweaks-ctrltab-easing),
+    transform var(--zen-tweaks-ctrltab-duration) var(--zen-tweaks-ctrltab-spring);
+}
+
+/* ---- Shared: viewport, track, highlight, items ---- */
+#zen-tweaks-ctrltab .zen-tweaks-ctrltab-viewport {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#zen-tweaks-ctrltab .zen-tweaks-ctrltab-track {
+  position: relative;
+}
+
+/* The sliding selection pill. Only transform animates. */
+#zen-tweaks-ctrltab .zen-tweaks-ctrltab-highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: var(--zen-tweaks-ctrltab-item-radius);
+  background: color-mix(in srgb, var(--zen-primary-color, currentColor) 24%, transparent);
+  border: 1px solid color-mix(in srgb, var(--zen-primary-color, currentColor) 45%, transparent);
+  box-sizing: border-box;
+  will-change: transform;
+  transition: transform var(--zen-tweaks-ctrltab-duration) var(--zen-tweaks-ctrltab-spring);
+}
+
+#zen-tweaks-ctrltab .zen-tweaks-ctrltab-highlight.zen-tweaks-ctrltab-no-anim {
+  transition: none;
+}
+
+#zen-tweaks-ctrltab .zen-tweaks-ctrltab-item {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: flex;
+  border-radius: var(--zen-tweaks-ctrltab-item-radius);
+  cursor: default;
+  transition: background-color calc(var(--zen-tweaks-ctrltab-duration) * 0.6) var(--zen-tweaks-ctrltab-easing);
+}
+
+#zen-tweaks-ctrltab .zen-tweaks-ctrltab-item:not(.zen-tweaks-ctrltab-selected):hover {
+  background: var(--zen-colors-hover-bg, color-mix(in srgb, currentColor 7%, transparent));
+}
+
+/* Staggered entrance */
+@keyframes zen-tweaks-ctrltab-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+#zen-tweaks-ctrltab.zen-tweaks-ctrltab-open .zen-tweaks-ctrltab-item {
+  animation: zen-tweaks-ctrltab-item-in var(--zen-tweaks-ctrltab-duration) var(--zen-tweaks-ctrltab-spring) both;
+  animation-delay: calc(var(--zen-tweaks-ctrltab-i, 0) * var(--zen-tweaks-ctrltab-stagger));
+}
+
+#zen-tweaks-ctrltab .zen-tweaks-ctrltab-info {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+#zen-tweaks-ctrltab .zen-tweaks-ctrltab-icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  border-radius: 5px;
+}
+
+#zen-tweaks-ctrltab .zen-tweaks-ctrltab-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  opacity: 0.7;
+  transition: opacity calc(var(--zen-tweaks-ctrltab-duration) * 0.6) var(--zen-tweaks-ctrltab-easing);
+}
+
+#zen-tweaks-ctrltab .zen-tweaks-ctrltab-selected .zen-tweaks-ctrltab-text {
+  opacity: 1;
+}
+
+#zen-tweaks-ctrltab .zen-tweaks-ctrltab-title {
+  font-size: 13.5px;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#zen-tweaks-ctrltab .zen-tweaks-ctrltab-sub {
+  font-size: 11px;
+  line-height: 1.2;
+  opacity: 0.65;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Thumbnail block (used by the cards style) */
+#zen-tweaks-ctrltab .zen-tweaks-ctrltab-thumb {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(var(--zen-tweaks-ctrltab-item-radius) - 3px);
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+#zen-tweaks-ctrltab .zen-tweaks-ctrltab-thumb-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  opacity: 0;
+  transform: scale(1);
+  transition:
+    opacity var(--zen-tweaks-ctrltab-duration) var(--zen-tweaks-ctrltab-easing),
+    transform var(--zen-tweaks-ctrltab-duration) var(--zen-tweaks-ctrltab-easing);
+}
+
+#zen-tweaks-ctrltab .zen-tweaks-ctrltab-has-thumb .zen-tweaks-ctrltab-thumb-img {
+  opacity: 1;
+}
+
+#zen-tweaks-ctrltab .zen-tweaks-ctrltab-selected .zen-tweaks-ctrltab-thumb-img {
+  transform: scale(1.05);
+}
+
+#zen-tweaks-ctrltab .zen-tweaks-ctrltab-thumb-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 36px;
+  height: 36px;
+  translate: -50% -50%;
+  opacity: 0.8;
+}
+
+#zen-tweaks-ctrltab .zen-tweaks-ctrltab-has-thumb .zen-tweaks-ctrltab-thumb-icon {
+  display: none;
+}
+
+/* ---- Style: list (rofi-like). Preference zen-tweaks-ctrltab-style = list ---- */
+#zen-tweaks-ctrltab[zen-tweaks-ctrltab-layout="list"] .zen-tweaks-ctrltab-surface {
+  display: grid;
+  grid-template-columns: minmax(240px, 36%) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  width: min(920px, 88vw);
+  height: min(520px, 72vh);
+}
+
+#zen-tweaks-ctrltab[zen-tweaks-ctrltab-layout="list"] .zen-tweaks-ctrltab-viewport {
+  padding: 10px;
+  border-inline-end: 1px solid color-mix(in srgb, var(--zen-colors-border, currentColor) 60%, transparent);
+}
+
+#zen-tweaks-ctrltab[zen-tweaks-ctrltab-layout="list"] .zen-tweaks-ctrltab-track {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#zen-tweaks-ctrltab[zen-tweaks-ctrltab-layout="list"] .zen-tweaks-ctrltab-item {
+  flex: none;
+  height: 50px;
+  align-items: center;
+}
+
+#zen-tweaks-ctrltab[zen-tweaks-ctrltab-layout="list"] .zen-tweaks-ctrltab-thumb {
+  display: none;
+}
+
+#zen-tweaks-ctrltab[zen-tweaks-ctrltab-layout="list"] .zen-tweaks-ctrltab-info {
+  width: 100%;
+  padding: 0 12px;
+}
+
+#zen-tweaks-ctrltab .zen-tweaks-ctrltab-preview {
+  display: none;
+}
+
+#zen-tweaks-ctrltab[zen-tweaks-ctrltab-layout="list"] .zen-tweaks-ctrltab-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  min-height: 0;
+  padding: 16px;
+}
+
+#zen-tweaks-ctrltab .zen-tweaks-ctrltab-preview-frame {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: calc(var(--zen-tweaks-ctrltab-radius) - 8px);
+  border: 1px solid color-mix(in srgb, var(--zen-colors-border, currentColor) 60%, transparent);
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+#zen-tweaks-ctrltab .zen-tweaks-ctrltab-preview-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+#zen-tweaks-ctrltab .zen-tweaks-ctrltab-preview-frame:not(.zen-tweaks-ctrltab-has-thumb) .zen-tweaks-ctrltab-preview-img {
+  display: none;
+}
+
+#zen-tweaks-ctrltab .zen-tweaks-ctrltab-preview-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  translate: -50% -50%;
+  opacity: 0.8;
+}
+
+#zen-tweaks-ctrltab .zen-tweaks-ctrltab-preview-frame.zen-tweaks-ctrltab-has-thumb .zen-tweaks-ctrltab-preview-icon {
+  display: none;
+}
+
+#zen-tweaks-ctrltab .zen-tweaks-ctrltab-preview-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 0 4px;
+}
+
+#zen-tweaks-ctrltab .zen-tweaks-ctrltab-preview-title {
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#zen-tweaks-ctrltab .zen-tweaks-ctrltab-preview-url {
+  font-size: 12px;
+  opacity: 0.65;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- Style: cards. Preference zen-tweaks-ctrltab-style = cards ---- */
+#zen-tweaks-ctrltab[zen-tweaks-ctrltab-layout="cards"] .zen-tweaks-ctrltab-surface {
+  display: block;
+  width: fit-content;
+  max-width: 92vw;
+  padding: 14px;
+}
+
+#zen-tweaks-ctrltab[zen-tweaks-ctrltab-layout="cards"] .zen-tweaks-ctrltab-viewport {
+  max-width: calc(92vw - 28px);
+}
+
+#zen-tweaks-ctrltab[zen-tweaks-ctrltab-layout="cards"] .zen-tweaks-ctrltab-track {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  width: max-content;
+}
+
+#zen-tweaks-ctrltab[zen-tweaks-ctrltab-layout="cards"] .zen-tweaks-ctrltab-item {
+  flex: none;
+  flex-direction: column;
+  gap: 10px;
+  width: 212px;
+  height: 178px;
+  padding: 8px;
+}
+
+#zen-tweaks-ctrltab[zen-tweaks-ctrltab-layout="cards"] .zen-tweaks-ctrltab-thumb {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+#zen-tweaks-ctrltab[zen-tweaks-ctrltab-layout="cards"] .zen-tweaks-ctrltab-info {
+  flex: none;
+  height: 34px;
+  padding: 0 4px;
+}
+
+/* ---- Off switch (preference zen-tweaks-ctrltab-enabled), always last ---- */
+:root:has([zen-tweaks-ctrltab-enabled="off"]) #zen-tweaks-ctrltab {
+  display: none;
+}
