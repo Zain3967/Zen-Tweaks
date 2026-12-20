@@ -130,5 +130,22 @@
 
 { "type": "separator", "label": "Library media preview", "margin": "15px 0 15px 0" },
 { "type": "checkbox", "property": "zen-tweaks-librarypreview-colors", "label": "Recolor the preview with Zen's variables", "defaultValue": false },
-{ "type": "checkbox", "property": "zen-tweaks-librarypreview-blur", "label": "Blur behind the preview", "defaultValue": false }
+{ "type": "checkbox", "property": "zen-tweaks-librarypreview-blur", "label": "Blur behind the preview", "defaultValue": false },
+  {
+  "property": "zen-tweaks-cleardownloads-enabled",
+  "label": "Show a clear downloads button in the Library's Downloads filter panel",
+  "type": "checkbox",
+  "defaultValue": true
+},
+{
+  "property": "zen-tweaks-cleardownloads-mode",
+  "label": "Clear downloads: what to remove",
+  "type": "dropdown",
+  "placeholder": "What to remove",
+  "defaultValue": "finished",
+  "options": [
+    { "label": "All finished, failed and canceled", "value": "finished" },
+    { "label": "Only files that are missing", "value": "missing" }
+  ]
+}
 ]
