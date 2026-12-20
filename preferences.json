@@ -111,5 +111,11 @@
       { "label": "Recently used first", "value": "recent" },
       { "label": "Tab strip order", "value": "order" }
     ]
-  }
+  },
+  {
+  "property": "zen-tweaks-settings-enabled",
+  "label": "Settings button opens the full settings page (no mini panel)",
+  "type": "checkbox",
+  "defaultValue": false
+}
 ]
