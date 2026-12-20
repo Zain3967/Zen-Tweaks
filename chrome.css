@@ -56,7 +56,7 @@
 }
 
 /* Master switch. Keep this after the color rules so it wins. */
-:root:has([zen-tweaks-caret-enabled="off"]) {
+:root[zen-tweaks-caret-enabled="false"] {
     --zen-tweaks-caret-enabled: 0;
     caret-color: auto;
 }
@@ -635,7 +635,7 @@
 }
 
 /* ---- Off switch (preference zen-tweaks-ctrltab-enabled), always last ---- */
-:root:has([zen-tweaks-ctrltab-enabled="off"]) #zen-tweaks-ctrltab {
+:root:not([zen-tweaks-ctrltab-enabled="true"]) #zen-tweaks-ctrltab {
   display: none;
 }
 
