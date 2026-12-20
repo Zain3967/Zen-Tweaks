@@ -22,6 +22,9 @@
     },
     "zen-tweaks-newtab.uc.js": { 
       "include": ["chrome://browser/content/browser.xhtml"] 
+    },
+    "zen-tweaks-core.uc.js": { 
+      "include": ["chrome://browser/content/browser.xhtml"] 
     }
   },
   "preferences": "preferences.json",
