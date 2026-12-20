@@ -19,6 +19,9 @@
     },
     "zen-tweaks-settings.uc.js": {
       "include": ["chrome://browser/content/browser.xhtml"] 
+    },
+    "zen-tweaks-newtab.uc.js": { 
+      "include": ["chrome://browser/content/browser.xhtml"] 
     }
   },
   "preferences": "preferences.json",
