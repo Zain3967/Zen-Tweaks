@@ -1,33 +1,22 @@
 [
+  { "type": "separator", "label": "Urlbar caret", "margin": "15px 0 15px 0" },
+  { "type": "checkbox", "property": "zen-tweaks-caret-enabled", "label": "Enable the custom caret", "defaultValue": true },
   {
-    "property": "zen-tweaks-caret-enabled",
-    "label": "Caret: Custom caret (Default: On)",
     "type": "dropdown",
-    "placeholder": "Default",
-    "defaultValue": "on",
-    "options": [
-      { "label": "On", "value": "on" },
-      { "label": "Off", "value": "off" }
-    ]
-  },
-  {
     "property": "zen-tweaks-caret-shape",
-    "label": "Caret: Shape (Default: Line)",
-    "type": "dropdown",
-    "placeholder": "Default",
+    "label": "Shape",
     "defaultValue": "line",
     "options": [
-      { "label": "Line (default)", "value": "line" },
+      { "label": "Line", "value": "line" },
       { "label": "Block", "value": "block" },
       { "label": "Underline", "value": "underline" },
       { "label": "Outline", "value": "outline" }
     ]
   },
   {
-    "property": "zen-tweaks-caret-thickness",
-    "label": "Caret: Thickness (Default: 2px)",
     "type": "dropdown",
-    "placeholder": "Default",
+    "property": "zen-tweaks-caret-thickness",
+    "label": "Thickness",
     "defaultValue": "2px",
     "options": [
       { "label": "1px", "value": "1px" },
@@ -41,10 +30,9 @@
     ]
   },
   {
-    "property": "zen-tweaks-caret-color-source",
-    "label": "Caret: Color (Default: Zen accent)",
     "type": "dropdown",
-    "placeholder": "Default",
+    "property": "zen-tweaks-caret-color-source",
+    "label": "Color",
     "defaultValue": "accent",
     "options": [
       { "label": "Zen accent color", "value": "accent" },
@@ -53,10 +41,9 @@
     ]
   },
   {
-    "property": "zen-tweaks-caret-glide",
-    "label": "Caret: Glide speed (Default: Normal)",
     "type": "dropdown",
-    "placeholder": "Default",
+    "property": "zen-tweaks-caret-glide",
+    "label": "Glide speed between characters",
     "defaultValue": "120ms",
     "options": [
       { "label": "Off", "value": "0ms" },
@@ -66,25 +53,13 @@
       { "label": "Floaty", "value": "320ms" }
     ]
   },
-  {
-    "type": "separator",
-    "label": "Ctrl+Tab switcher",
-    "id": "zen-tweaks-ctrltab-section"
-  },
+
+  { "type": "separator", "label": "Ctrl+Tab switcher", "margin": "15px 0 15px 0" },
+  { "type": "checkbox", "property": "zen-tweaks-ctrltab-enabled", "label": "Replace the native Ctrl+Tab with a custom switcher", "defaultValue": false },
   {
     "type": "dropdown",
-    "label": "Ctrl+Tab switcher",
-    "property": "zen-tweaks-ctrltab-enabled",
-    "defaultValue": "off",
-    "options": [
-      { "label": "Off (native Ctrl+Tab)", "value": "off" },
-      { "label": "On", "value": "on" }
-    ]
-  },
-  {
-    "type": "dropdown",
-    "label": "Style",
     "property": "zen-tweaks-ctrltab-style",
+    "label": "Style",
     "defaultValue": "list",
     "options": [
       { "label": "List with preview (Up/Down)", "value": "list" },
@@ -93,8 +68,8 @@
   },
   {
     "type": "dropdown",
-    "label": "Animations",
     "property": "zen-tweaks-ctrltab-animation",
+    "label": "Animations",
     "defaultValue": "full",
     "options": [
       { "label": "Full", "value": "full" },
@@ -104,48 +79,50 @@
   },
   {
     "type": "dropdown",
-    "label": "Tab order",
     "property": "zen-tweaks-ctrltab-sort",
+    "label": "Tab order",
     "defaultValue": "recent",
     "options": [
       { "label": "Recently used first", "value": "recent" },
       { "label": "Tab strip order", "value": "order" }
     ]
   },
-  {
-  "property": "zen-tweaks-settings-enabled",
-  "label": "Settings button opens the full settings page (no mini panel)",
-  "type": "checkbox",
-  "defaultValue": false
-},
+
+  { "type": "separator", "label": "Settings button", "margin": "15px 0 15px 0" },
+  { "type": "checkbox", "property": "zen-tweaks-settings-enabled", "label": "Open the full settings page instead of the mini panel", "defaultValue": false },
+
   { "type": "separator", "label": "Window buttons", "margin": "15px 0 15px 0" },
-{ "type": "checkbox", "property": "zen-tweaks-winbtns-enabled", "label": "Restyle minimize / maximize / close buttons", "defaultValue": false },
-{ "type": "dropdown", "property": "zen-tweaks-winbtns-style", "label": "Window button design", "defaultValue": "pill", "placeholder": false,
-  "options": [ { "label": "Pill (grows on hover)", "value": "pill" }, { "label": "macOS (round, close first)", "value": "macos" } ] },
-
-{ "type": "separator", "label": "New tab button", "margin": "15px 0 15px 0" },
-{ "type": "checkbox", "property": "zen-tweaks-newtab-enabled", "label": "Animated new tab button", "defaultValue": false },
-{ "type": "string", "property": "zen-tweaks-newtab-text", "label": "Hover text", "defaultValue": "Where to?", "placeholder": "Where to?" },
-{ "type": "string", "property": "zen-tweaks-newtab-urlbar-text", "label": "Hover text when the button is inside the urlbar", "defaultValue": "okay, spill", "placeholder": "okay, spill" },
-
-{ "type": "separator", "label": "Library media preview", "margin": "15px 0 15px 0" },
-{ "type": "checkbox", "property": "zen-tweaks-librarypreview-colors", "label": "Recolor the preview with Zen's variables", "defaultValue": false },
-{ "type": "checkbox", "property": "zen-tweaks-librarypreview-blur", "label": "Blur behind the preview", "defaultValue": false },
+  { "type": "checkbox", "property": "zen-tweaks-winbtns-enabled", "label": "Restyle the minimize, maximize and close buttons", "defaultValue": false },
   {
-  "property": "zen-tweaks-cleardownloads-enabled",
-  "label": "Show a clear downloads button in the Library's Downloads filter panel",
-  "type": "checkbox",
-  "defaultValue": true
-},
-{
-  "property": "zen-tweaks-cleardownloads-mode",
-  "label": "Clear downloads: what to remove",
-  "type": "dropdown",
-  "placeholder": "What to remove",
-  "defaultValue": "finished",
-  "options": [
-    { "label": "All finished, failed and canceled", "value": "finished" },
-    { "label": "Only files that are missing", "value": "missing" }
-  ]
-}
+    "type": "dropdown",
+    "property": "zen-tweaks-winbtns-style",
+    "label": "Design",
+    "defaultValue": "pill",
+    "options": [
+      { "label": "Pill (grows on hover)", "value": "pill" },
+      { "label": "macOS (round, close first)", "value": "macos" }
+    ]
+  },
+
+  { "type": "separator", "label": "New tab button", "margin": "15px 0 15px 0" },
+  { "type": "checkbox", "property": "zen-tweaks-newtab-enabled", "label": "Animate the new tab button on hover", "defaultValue": false },
+  { "type": "string", "property": "zen-tweaks-newtab-text", "label": "Hover text", "defaultValue": "Where to?", "placeholder": "Where to?" },
+  { "type": "string", "property": "zen-tweaks-newtab-urlbar-text", "label": "Hover text when the button is inside the urlbar", "defaultValue": "okay, spill", "placeholder": "okay, spill" },
+
+  { "type": "separator", "label": "Library media preview", "margin": "15px 0 15px 0" },
+  { "type": "checkbox", "property": "zen-tweaks-librarypreview-colors", "label": "Recolor the preview with Zen’s color variables", "defaultValue": false },
+  { "type": "checkbox", "property": "zen-tweaks-librarypreview-blur", "label": "Blur the background behind the preview", "defaultValue": false },
+
+  { "type": "separator", "label": "Clear downloads", "margin": "15px 0 15px 0" },
+  { "type": "checkbox", "property": "zen-tweaks-cleardownloads-enabled", "label": "Add a “Clean up” button to the Library’s Downloads filter panel", "defaultValue": true },
+  {
+    "type": "dropdown",
+    "property": "zen-tweaks-cleardownloads-mode",
+    "label": "What the button removes (active downloads are never touched)",
+    "defaultValue": "finished",
+    "options": [
+      { "label": "All finished, failed and canceled downloads", "value": "finished" },
+      { "label": "Only downloads whose file is missing", "value": "missing" }
+    ]
+  }
 ]
