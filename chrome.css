@@ -739,9 +739,9 @@
   background-image: url("chrome://browser/skin/zen-icons/library/library-history-sprite.svg") !important;
   background-repeat: no-repeat !important;
   background-size: 3600% 100% !important; /* 36 frames side by side */
-  -moz-context-properties: fill, stroke;
-  fill: transparent;
-  stroke: var(--zen-sidebar-themed-icon-fill, currentColor);
+  -moz-context-properties: fill, stroke !important;
+  fill: transparent !important;
+  stroke: currentColor !important;
 }
 
 @keyframes zen-tweaks-historyanim-hover   { from { background-position-x: 0%; }   to { background-position-x: 100%; } }
