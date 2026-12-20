@@ -731,7 +731,7 @@
   --zen-tweaks-historyanim-size: 20px; /* same as the Library button */
 }
 
-toolbarbutton#history-panelmenu .toolbarbutton-icon {
+#zen-sidebar-foot-buttons #history-panelmenu > .toolbarbutton-icon {
   mask-image: none !important;
   width: var(--zen-tweaks-historyanim-size);
   height: var(--zen-tweaks-historyanim-size);
