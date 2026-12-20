@@ -1,92 +1,102 @@
 # Zen Tweaks
 
-A growing collection of small, switchable tweaks for [Zen Browser](https://zen-browser.app), packaged as a [Sine](https://github.com/sineorg/sine) mod. Each tweak has its own settings and its own on/off switch, so you only get what you turn on.
+A [Sine](https://github.com/CosmoCreeper/Sine) mod for [Zen Browser](https://zen-browser.app) that collects many small tweaks in one place. Every tweak is its own section with its own on/off setting, so you only get what you switch on.
+
+Colors always come from Zen's own CSS variables, so Zen Tweaks follows whatever theme or color mod you use.
 
 ## Tweaks
 
-### 1. Caret
-A custom text caret for every single-line text field in the browser (urlbar, find bar, tab rename, library search, bookmark name, and others), including fields inside popup panels.
+| # | Tweak | What it does | Needs JS |
+|---|-------|--------------|----------|
+| 1 | Caret | Urlbar and text-field caret: accent color, glide between characters, selectable shape and thickness | Yes |
+| 2 | Ctrl+Tab switcher | Tab switcher shown while Ctrl is held, in a list style or a cards style | Yes |
 
-- **Glides** smoothly between characters
-- **Shape:** Line (default), Block, Underline or Outline
-- **Thickness:** 1px to 8px
-- **Color:** Zen accent color (default), the field's text color, or a custom color
-- **On/Off** switch. If the script fails or is off, the native caret stays.
+### 1. Caret
+
+Settings: on/off, shape (line, block, underline, outline), thickness, color source and glide time.
+
+Works in the urlbar (including the floating urlbar), the tab rename field, the find bar, bookmark and library search fields, and other single-line fields. Number, password and textarea fields keep the native caret, because their caret position can't be measured from the text.
+
+### 2. Ctrl+Tab switcher
+
+Hold Ctrl and press Tab to open a switcher with tab previews. It lists only tabs that are loaded, so unopened essentials and asleep tabs are left out.
+
+Settings:
+
+- **Switcher:** off (native Ctrl+Tab) or on. Off by default.
+- **Style:** a compact list with a wide preview on the right, or horizontal cards.
+- **Animations:** full, reduced or off. Your system's reduced-motion setting is respected too.
+- **Tab order:** recently used first, or tab strip order.
+
+Keys while Ctrl is held:
+
+| Key | List style | Cards style |
+|-----|-----------|-------------|
+| Tab / Shift+Tab | next / previous | next / previous |
+| Down / Up arrow | next / previous | |
+| Right / Left arrow | | next / previous |
+| Home / End | first / last | first / last |
+| Enter or release Ctrl | switch to the selected tab | switch to the selected tab |
+| Esc | cancel | cancel |
+
+The mouse works too: hover to select, click to switch, wheel to step, click outside to cancel. A quick Ctrl+Tab tap switches tabs without showing the panel.
+
+If another mod also replaces Ctrl+Tab, turn it off first. Two of them will fight over the shortcut.
 
 ## Install
 
-1. In Zen, open Sine's settings and turn on the option that allows installing JavaScript from unofficial sources. This mod needs it for the caret.
-2. Enter `https://github.com/Zain3967/Zen-Tweaks` in Sine's install box.
-3. Restart Zen. If nothing changes, clear the startup cache from `about:support`.
+1. In Sine's settings, install the mod by entering `<your-username>/Zen-Tweaks`.
+2. Because this mod contains JavaScript, Sine's setting that allows JS from unofficial sources must be on.
+3. Open the mod's settings in Sine and switch on the tweaks you want.
 
-## Settings
+After updating, if a new setting doesn't appear, remove the mod in Sine and add it again. Sine keeps a copy of `preferences.json` from the installed version.
 
-| Setting | Options | Default |
-|---|---|---|
-| Caret: Custom caret | On, Off | On |
-| Caret: Shape | Line, Block, Underline, Outline | Line |
-| Caret: Thickness | 1px to 8px | 2px |
-| Caret: Color | Zen accent color, Text color, Custom | Zen accent color |
-| Caret: Glide speed | Off, Fast, Normal, Slow, Floaty | Normal |
+## Files
 
-Thickness applies to the Line shape, and to the underline and outline strokes.
+| File | Purpose |
+|------|---------|
+| `theme.json` | Mod manifest: name, version, the CSS file and the scripts to run |
+| `preferences.json` | Settings shown in Sine (dropdowns, with separators between tweaks) |
+| `chrome.css` | All styling. One numbered section per tweak. Sine loads only this file for CSS |
+| `zen-tweaks-<tweak>.uc.js` | One script per tweak that needs JavaScript |
+| `README.md` | This file |
+| `LICENSE` | MIT |
 
-### Custom caret color
+## Naming convention
 
-Colors are never hard-coded in this mod. To use a custom color, choose **Custom** in the Color setting and define this variable in your own `chrome.css` (in your profile's `chrome` folder, for example `%APPDATA%\zen\Profiles\<profile>\chrome`):
+Everything is prefixed `zen-tweaks-<tweak>-<setting>`: preference names, CSS variables, element ids and CSS classes. This keeps tweaks from colliding with each other or with other mods. Every tweak gets an on/off dropdown as its first setting.
 
-```css
-:root {
-    --zen-tweaks-caret-custom-color: /* any CSS color, or one of Zen's variables */;
-}
-```
+## How settings reach the code
 
-If the variable isn't defined, the Custom option falls back to the Zen accent color.
+- Each setting is a real preference in `about:config`, named exactly like its `property` in `preferences.json`. Dropdown values are strings.
+- Sine also puts each setting on the mod's theme element as an attribute, so CSS can match it with `:root:has([zen-tweaks-<tweak>-<setting>="value"])`. Changes apply live, with no restart.
+- Scripts read settings either with `Services.prefs.getStringPref(...)` or by reading CSS variables with `getComputedStyle`.
 
 ## Adding a new tweak
 
-Every tweak follows the same layout, so they can't collide with each other or with other mods. Pick a short tweak name, for example `hover`, and use it as a prefix everywhere.
+Follow these steps in order. Replace `<tweak>` with the tweak's short name.
 
-1. **Settings** go in `preferences.json`. Name each entry `zen-tweaks-<tweak>-<setting>`, and give the label a `<Tweak>: ` prefix. Add an `on`/`off` dropdown first, so the tweak can be switched off. Only `"type": "dropdown"` has been confirmed to work.
-2. **Styles** go in `chrome.css`. Copy the caret section's layout:
-   - defaults on `:root` as `--zen-tweaks-<tweak>-<setting>`
-   - one `:root:has([zen-tweaks-<tweak>-<setting>="value"])` rule per option, because CSS can't pass an attribute into a variable
-   - the off switch last in the section, so it wins
-   - add the tweak to the list at the top of the file
-3. **Script (only if CSS can't do it)** goes in `zen-tweaks-<tweak>.uc.js`. Add an entry for it under `scripts` in `theme.json`, copying the caret's entry. A separate file per tweak means one failing script can't break the others. Read settings from the CSS variables with `getComputedStyle(document.documentElement)`, and make sure the native behavior stays if the script doesn't run.
-4. **Colors** come from Zen's CSS variables only (for example `--zen-primary-color`). Never hard-code a color or palette.
-5. Bump `version` and `updatedAt` in `theme.json`, and add the tweak to this README.
+1. **Pick the prefix.** All names start with `zen-tweaks-<tweak>-`.
+2. **`preferences.json`:** add a `separator` with the tweak's name, then an on/off dropdown named `zen-tweaks-<tweak>-enabled` as the first setting, then the tweak's other dropdowns. Give every setting a `defaultValue`. Use dropdowns until another type is confirmed to work.
+3. **`chrome.css`:** add the next numbered section. Put every rule for the tweak in `chrome.css`; Sine ignores other CSS files in the repo.
+   - Defaults on `:root` as `--zen-tweaks-<tweak>-<setting>`.
+   - One `:root:has([zen-tweaks-<tweak>-<setting>="value"])` rule per option.
+   - The off switch last in the section.
+4. **Colors:** use only Zen's variables (for example `--zen-primary-color`, `--zen-colors-primary`, `--zen-colors-border`) with a neutral fallback such as `currentColor`. Never hard-code a color or a named palette.
+5. **JavaScript only if CSS can't do it.** If needed:
+   - Create `zen-tweaks-<tweak>.uc.js` with the `==UserScript==` header and `@include main`.
+   - List it in `theme.json` under `scripts` with `"include": ["chrome://browser/content/browser.xhtml"]`.
+   - Keep it isolated. Guard against loading twice, clean up on window unload, and fail safe so the native behavior stays if the script throws.
+   - Read settings with `Services.prefs` or CSS variables.
+6. **Selectors:** never guess class names, ids or variables. Check them in the Browser Toolbox (Ctrl+Shift+Alt+I, with `devtools.chrome.enabled` and `devtools.debugger.remote-enabled` on in `about:config`).
+7. **Docs and version:** add the tweak to the table above, and bump `version` and `updatedAt` in `theme.json`.
+8. **Publish and test:** push to GitHub, then in Sine remove and re-add the mod so new settings and files are picked up. Check that the settings appear and that a changed setting applies live.
 
-## Troubleshooting
+## Notes
 
-Run these in the Browser Toolbox console (Ctrl+Shift+Alt+I, after enabling `devtools.chrome.enabled` and `devtools.debugger.remote-enabled` in `about:config`).
-
-Check that the settings reach the page (each mod setting should show up as an attribute):
-
-```js
-[...document.querySelectorAll('[id^="theme-"]')].map(e => e.id + " " + e.getAttributeNames().join(", "))
-```
-
-Check that the caret script is running (should print `true`):
-
-```js
-window.__zenTweaksCaret
-```
-
-Check which field has focus and what its caret color is (click into the field within 5 seconds):
-
-```js
-setTimeout(()=>{let e=document.activeElement;while(e?.shadowRoot?.activeElement)e=e.shadowRoot.activeElement;console.log(e.localName+(e.id?"#"+e.id:""),getComputedStyle(e).caretColor)},5000)
-```
-
-## Known limits
-
-- **Native caret fields:** number fields, password fields and multi-line text areas keep the native caret, because their caret position can't be measured from the text. They still get the accent (or chosen) color from the root rule.
-- **Text layout:** right-to-left text and centered or right-aligned fields keep the native caret.
-- **Web pages:** the caret doesn't affect text fields on web pages. Their caret thickness can be changed with the `ui.caretWidth` pref in `about:config`, which is global.
-- **Popups:** fields inside popups use a caret placed inside the popup. If a popup refuses to render it, the native caret stays for that popup.
-- **Updates:** the script depends on Zen keeping ordinary `input` fields. Zen updates can break individual tweaks, so check this README's troubleshooting commands if something stops working.
+- Windows is the tested platform.
+- Zen's internals change between versions. Tweaks that touch Zen elements or scripts may need adjusting after a Zen update.
 
 ## License
 
-Released under the [MIT License](LICENSE).
+MIT. See `LICENSE`.
