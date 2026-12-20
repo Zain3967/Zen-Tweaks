@@ -739,7 +739,7 @@ toolbarbutton#history-panelmenu .toolbarbutton-icon {
   background-image: url("chrome://browser/skin/zen-icons/library/library-history-sprite.svg") !important;
   background-repeat: no-repeat !important;
   background-size: 3600% 100% !important;
-  -moz-context-properties: stroke !important;
+  -moz-context-properties: fill, stroke !important;
   fill: transparent !important;
   stroke: currentColor !important;
 }
