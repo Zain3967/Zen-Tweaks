@@ -731,15 +731,15 @@
   --zen-tweaks-historyanim-size: 20px; /* same as the Library button */
 }
 
-#history-panelmenu .toolbarbutton-icon {
+toolbarbutton#history-panelmenu .toolbarbutton-icon {
   mask-image: none !important;
   width: var(--zen-tweaks-historyanim-size);
   height: var(--zen-tweaks-historyanim-size);
   background-color: transparent !important;
   background-image: url("chrome://browser/skin/zen-icons/library/library-history-sprite.svg") !important;
   background-repeat: no-repeat !important;
-  background-size: 3600% 100% !important; /* 36 frames side by side */
-  -moz-context-properties: fill, stroke !important;
+  background-size: 3600% 100% !important;
+  -moz-context-properties: stroke !important;
   fill: transparent !important;
   stroke: currentColor !important;
 }
