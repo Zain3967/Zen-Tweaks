@@ -726,19 +726,34 @@
   :root[zen-tweaks-newtab-enabled="true"] #tabs-newtab-button .toolbarbutton-icon { transition: none !important; }
 }
 
-/* ===== 06. LIBRARY MEDIA PREVIEW (zen-tweaks-librarypreview) ===== */
-:root[zen-tweaks-librarypreview-colors="true"] .zen-library-media-preview {
-  --zen-library-media-preview-backdrop-background: color-mix(in srgb, var(--zen-main-browser-background) 55%, transparent);
-  --zen-library-media-preview-panel-background: color-mix(in srgb, var(--zen-dialog-background) 85%, transparent);
-  --zen-library-media-preview-stage-background: color-mix(in srgb, var(--zen-main-browser-background) 80%, transparent);
-  --zen-library-media-preview-stage-border-color: var(--zen-pinned-separator-color);
-  --zen-library-media-preview-header-color: var(--toolbar-color);
-  /* reuses the shadow colour from the Ctrl+Tab section instead of a hard-coded black */
-  --zen-library-media-preview-panel-shadow: 0 20px 60px var(--zen-tweaks-ctrltab-shadow-color, transparent);
+/* N. History button animation (zen-tweaks-historyanim-*) */
+:root {
+  --zen-tweaks-historyanim-size: 20px; /* same as the Library button */
 }
-:root[zen-tweaks-librarypreview-blur="true"] {
-  & .zen-library-media-preview-backdrop { backdrop-filter: blur(8px); }
-  & .zen-library-media-preview-panel { backdrop-filter: blur(24px) saturate(1.4); }
+
+#history-panelmenu .toolbarbutton-icon {
+  mask-image: none !important;
+  width: var(--zen-tweaks-historyanim-size);
+  height: var(--zen-tweaks-historyanim-size);
+  background-color: transparent !important;
+  background-image: url("chrome://browser/skin/zen-icons/library/library-history-sprite.svg") !important;
+  background-repeat: no-repeat !important;
+  background-size: 3600% 100% !important; /* 36 frames side by side */
+  -moz-context-properties: fill, stroke;
+  fill: transparent;
+  stroke: var(--zen-sidebar-themed-icon-fill, currentColor);
+}
+
+@keyframes zen-tweaks-historyanim-hover   { from { background-position-x: 0%; }   to { background-position-x: 100%; } }
+@keyframes zen-tweaks-historyanim-unhover { from { background-position-x: 100%; } to { background-position-x: 0%; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  #history-panelmenu .toolbarbutton-icon {
+    animation: 0.3s steps(36, jump-none) zen-tweaks-historyanim-unhover;
+  }
+  #history-panelmenu:hover .toolbarbutton-icon {
+    animation: 0.35s steps(36, jump-none) forwards zen-tweaks-historyanim-hover;
+  }
 }
 
 
