@@ -736,6 +736,7 @@
 
 #zen-sidebar-foot-buttons #history-panelmenu > .toolbarbutton-icon {
   mask-image: none !important;
+  scale: none !important; /* removes the hover scale (Zen sets 1.1) */
   width: var(--zen-tweaks-historyanim-size);
   height: var(--zen-tweaks-historyanim-size);
   background-color: transparent !important;
