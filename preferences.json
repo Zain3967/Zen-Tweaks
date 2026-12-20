@@ -117,5 +117,18 @@
   "label": "Settings button opens the full settings page (no mini panel)",
   "type": "checkbox",
   "defaultValue": false
-}
+},
+  { "type": "separator", "label": "Window buttons", "margin": "15px 0 15px 0" },
+{ "type": "checkbox", "property": "zen-tweaks-winbtns-enabled", "label": "Restyle minimize / maximize / close buttons", "defaultValue": false },
+{ "type": "dropdown", "property": "zen-tweaks-winbtns-style", "label": "Window button design", "defaultValue": "pill", "placeholder": false,
+  "options": [ { "label": "Pill (grows on hover)", "value": "pill" }, { "label": "macOS (round, close first)", "value": "macos" } ] },
+
+{ "type": "separator", "label": "New tab button", "margin": "15px 0 15px 0" },
+{ "type": "checkbox", "property": "zen-tweaks-newtab-enabled", "label": "Animated new tab button", "defaultValue": false },
+{ "type": "string", "property": "zen-tweaks-newtab-text", "label": "Hover text", "defaultValue": "Where to?", "placeholder": "Where to?" },
+{ "type": "string", "property": "zen-tweaks-newtab-urlbar-text", "label": "Hover text when the button is inside the urlbar", "defaultValue": "okay, spill", "placeholder": "okay, spill" },
+
+{ "type": "separator", "label": "Library media preview", "margin": "15px 0 15px 0" },
+{ "type": "checkbox", "property": "zen-tweaks-librarypreview-colors", "label": "Recolor the preview with Zen's variables", "defaultValue": false },
+{ "type": "checkbox", "property": "zen-tweaks-librarypreview-blur", "label": "Blur behind the preview", "defaultValue": false }
 ]
