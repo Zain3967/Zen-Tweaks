@@ -55,15 +55,19 @@
     );
     if (!inner || inner.querySelector("#" + GROUP_ID)) return;
 
-    // Reuse Zen's own classes so spacing and pill styling match.
+    // Reuse Zen's own classes so spacing and styling match.
     const strip = el =>
       el ? [...el.classList].filter(c => !/active|selected|checked|pressed/i.test(c)).join(" ") : "";
     const refGroup = inner.querySelector(".zen-library-filter-group");
+    const refHeading = refGroup?.querySelector("h3");
     const refOptions = inner.querySelector(".zen-library-filter-options");
 
     const group = document.createElement("div");
     group.id = GROUP_ID;
     group.className = strip(refGroup);
+    const heading = document.createElement("h3");
+    heading.className = refHeading ? refHeading.className : "";
+    heading.textContent = "Clean up";
     const options = document.createElement("div");
     options.className = strip(refOptions);
     const btn = document.createElement("button");
@@ -72,7 +76,7 @@
     btn.className = strip(refOptions?.firstElementChild);
     btn.textContent = idleLabel();
     options.appendChild(btn);
-    group.appendChild(options);
+    group.append(heading, options);
     inner.appendChild(group);
 
     let timer = null;
@@ -83,6 +87,8 @@
       btn.textContent = idleLabel();
     };
     const flash = text => {
+      btn.removeAttribute(ARMED);
+      btn.removeAttribute(BUSY);
       btn.textContent = text;
       clearTimeout(timer);
       timer = setTimeout(reset, 2500);
@@ -92,24 +98,39 @@
       if (btn.hasAttribute(BUSY)) return;
       const mode = Services.prefs.getStringPref(PREF_MODE, "finished");
       try {
-        btn.setAttribute(BUSY, "");
-        const items = await clearable(mode);
-        btn.removeAttribute(BUSY);
-        if (!items.length) return flash("Nothing to clear");
         if (!btn.hasAttribute(ARMED)) {
+          btn.setAttribute(BUSY, "");
+          const items = await clearable(mode);
+          btn.removeAttribute(BUSY);
+          if (!items.length) return flash("Nothing to clear");
           btn.setAttribute(ARMED, "");
-          btn.textContent = `Click again to remove ${items.length}`;
+          btn.textContent = "Click again to confirm";
           clearTimeout(timer);
           timer = setTimeout(reset, 4000);
           return;
         }
+        clearTimeout(timer);
         btn.setAttribute(BUSY, "");
         btn.textContent = "Removing…";
-        for (const d of items) {
-          try { await window.DownloadsCommon.deleteDownload(d); } catch (e) { console.error(e); }
+        let removed = 0;
+        const tried = new Set();
+        // The Library can load older entries in after each removal, so repeat
+        // until nothing new is left. Entries that already failed are skipped.
+        for (let pass = 0; pass < 10; pass++) {
+          const items = (await clearable(mode)).filter(d => !tried.has(d));
+          if (!items.length) break;
+          for (const d of items) {
+            tried.add(d);
+            try {
+              await window.DownloadsCommon.deleteDownload(d);
+              removed++;
+            } catch (e) {
+              console.error(e);
+            }
+          }
+          await new Promise(r => setTimeout(r, 300));
         }
-        btn.removeAttribute(ARMED);
-        flash(`Removed ${items.length}`);
+        flash(removed ? "Done" : "Nothing to clear");
       } catch (e) {
         console.error("zen-tweaks-cleardownloads:", e);
         reset();
