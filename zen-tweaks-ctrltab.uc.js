@@ -391,6 +391,13 @@
     #hostFor(tab) {
       try {
         const uri = tab.linkedBrowser?.currentURI;
+        if (uri?.scheme === "moz-extension") {
+          try {
+            return WebExtensionPolicy.getByURI(uri)?.name || "Extension";
+          } catch (e) {
+            return "Extension";
+          }
+        }
         return uri?.asciiHost || uri?.spec || "";
       } catch (e) {
         return "";
@@ -399,7 +406,11 @@
 
     #urlFor(tab) {
       try {
-        return tab.linkedBrowser?.currentURI?.spec || "";
+        const uri = tab.linkedBrowser?.currentURI;
+        if (uri?.scheme === "moz-extension") {
+          return this.#hostFor(tab);
+        }
+        return uri?.spec || "";
       } catch (e) {
         return "";
       }
