@@ -11,6 +11,7 @@
 /* Zen icon: a mask shaped like the circles, painted with a Zen color variable */
 :root:has([zen-tweaks-menuicon-mode="zen"]) #PanelUI-menu-button .toolbarbutton-icon {
   list-style-image: none !important;
+  height: 16px !important; /* the image used to give the box its height */
   background-color: var(--zen-primary-color, currentColor) !important;
   mask-image: var(--zen-tweaks-menuicon-zen-mask) !important;
   mask-size: contain !important;
