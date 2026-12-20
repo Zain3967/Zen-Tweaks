@@ -731,7 +731,7 @@
 
 /* N. History button animation (zen-tweaks-historyanim-*) */
 :root {
-  --zen-tweaks-historyanim-size: 20px; /* same as the Library button */
+--zen-tweaks-historyanim-size: 22px; /* a little larger than the Library button (20px) */
 }
 
 #zen-sidebar-foot-buttons #history-panelmenu > .toolbarbutton-icon {
