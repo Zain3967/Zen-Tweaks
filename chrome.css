@@ -163,6 +163,7 @@
   --zen-tweaks-ctrltab-radius: 22px;
   --zen-tweaks-ctrltab-item-radius: 12px;
   --zen-tweaks-ctrltab-surface-mix: 62%;
+  --zen-tweaks-ctrltab-shadow-color: oklch(from var(--zen-colors-primary, Canvas) calc(l * 0.3) c h / 0.5);
 }
 
 /* Animation level (preference: zen-tweaks-ctrltab-animation) */
@@ -233,7 +234,7 @@
     transparent
   );
     backdrop-filter: blur(var(--zen-tweaks-ctrltab-blur));
-  box-shadow: 0 24px 60px -16px color-mix(in srgb, var(--zen-colors-border, currentColor) 60%, transparent);
+  box-shadow: 0 30px 80px -28px var(--zen-tweaks-ctrltab-shadow-color);
   will-change: transform, opacity;
 
   /* Exit: quicker, no overshoot */
@@ -367,13 +368,13 @@
   align-items: start;
   max-width: 94vw;
   border-radius: 20px;
+  border: 0;
 }
 
 #zen-tweaks-ctrltab[zen-tweaks-ctrltab-layout="list"] .zen-tweaks-ctrltab-viewport {
   align-self: stretch;
   max-height: min(380px, 70vh);
   padding: 8px;
-  border-inline-end: 1px solid color-mix(in srgb, var(--zen-colors-border, currentColor) 55%, transparent);
 }
 
 #zen-tweaks-ctrltab[zen-tweaks-ctrltab-layout="list"] .zen-tweaks-ctrltab-track {
@@ -430,8 +431,10 @@
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: 12px;
-  border: 1px solid color-mix(in srgb, var(--zen-colors-border, currentColor) 60%, transparent);
   background: color-mix(in srgb, currentColor 6%, transparent);
+  box-shadow:
+    0 10px 22px -12px var(--zen-tweaks-ctrltab-shadow-color),
+    0 1px 3px var(--zen-tweaks-ctrltab-shadow-color);
 }
 
 #zen-tweaks-ctrltab .zen-tweaks-ctrltab-preview-img {
@@ -534,8 +537,10 @@
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: 12px;
-  border: 1px solid color-mix(in srgb, var(--zen-colors-border, currentColor) 55%, transparent);
   background: color-mix(in srgb, currentColor 6%, transparent);
+  box-shadow:
+    0 8px 16px -8px var(--zen-tweaks-ctrltab-shadow-color),
+    0 1px 3px var(--zen-tweaks-ctrltab-shadow-color);
 }
 
 #zen-tweaks-ctrltab .zen-tweaks-ctrltab-thumb-img {
@@ -585,7 +590,7 @@
     var(--zen-colors-primary, Canvas) 82%,
     var(--zen-colors-primary-foreground, CanvasText)
   );
-  box-shadow: 0 4px 10px -4px color-mix(in srgb, var(--zen-colors-border, currentColor) 70%, transparent);
+  box-shadow: 0 4px 10px -3px var(--zen-tweaks-ctrltab-shadow-color);
   transition: transform var(--zen-tweaks-ctrltab-duration) var(--zen-tweaks-ctrltab-spring);
 }
 
