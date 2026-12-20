@@ -729,12 +729,12 @@
   :root[zen-tweaks-newtab-enabled="true"] #tabs-newtab-button .toolbarbutton-icon { transition: none !important; }
 }
 
-/* N. History button animation (zen-tweaks-historyanim-*) */
+/* ===== 08. HISTORY BUTTON ANIMATION (zen-tweaks-historyanim) ===== */
 :root {
---zen-tweaks-historyanim-size: 22px; /* a little larger than the Library button (20px) */
+  --zen-tweaks-historyanim-size: 22px; /* a little larger than the Library button (20px) */
 }
 
-#zen-sidebar-foot-buttons #history-panelmenu > .toolbarbutton-icon {
+:root[zen-tweaks-historyanim-enabled="true"] #zen-sidebar-foot-buttons #history-panelmenu > .toolbarbutton-icon {
   mask-image: none !important;
   scale: none !important; /* removes the hover scale (Zen sets 1.1) */
   width: var(--zen-tweaks-historyanim-size);
@@ -752,16 +752,16 @@
 @keyframes zen-tweaks-historyanim-unhover { from { background-position-x: 100%; } to { background-position-x: 0%; } }
 
 @media (prefers-reduced-motion: no-preference) {
-  #history-panelmenu .toolbarbutton-icon {
+  :root[zen-tweaks-historyanim-enabled="true"] #history-panelmenu .toolbarbutton-icon {
     animation: 0.3s steps(36, jump-none) zen-tweaks-historyanim-unhover;
   }
-  #history-panelmenu:hover .toolbarbutton-icon {
+  :root[zen-tweaks-historyanim-enabled="true"] #history-panelmenu:hover .toolbarbutton-icon {
     animation: 0.35s steps(36, jump-none) forwards zen-tweaks-historyanim-hover;
   }
 }
 
 
-/* N. Clear downloads (zen-tweaks-cleardownloads) */
+/* ===== 09. CLEAR DOWNLOADS (zen-tweaks-cleardownloads) ===== */
 :root[zen-tweaks-cleardownloads-enabled="false"] #zen-tweaks-cleardownloads-group {
   display: none;
 }
