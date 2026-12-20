@@ -12,7 +12,7 @@
   // ---------------------------------------------------------------------------
   const KEY = "gZenTweaksCtrlTab";
   const ID = "zen-tweaks-ctrltab";
-  const PREF_ENABLED = `${ID}-enabled`; // "on" | "off"
+ const PREF_ENABLED = `${ID}-enabled`; // boolean (checkbox)
   const PREF_STYLE = `${ID}-style`; // "list" | "cards"
   const PREF_SORT = `${ID}-sort`; // "recent" | "order"
   const VAR_DURATION = `--${ID}-duration`;
@@ -210,7 +210,7 @@
           !event.metaKey &&
           event.key === "Tab"
         ) {
-          if (getStr(PREF_ENABLED, "off") !== "on") {
+if (!Services.prefs.getBoolPref(PREF_ENABLED, false)) {
             return; // native behaviour
           }
           stop(event);
