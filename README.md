@@ -45,7 +45,7 @@ If another mod also replaces Ctrl+Tab, turn it off first. Two of them will fight
 
 ## Install
 
-1. In Sine's settings, install the mod by entering `<your-username>/Zen-Tweaks`.
+1. In Sine's settings, install the mod by entering `<Zain3967/Zen-Tweaks`.
 2. Because this mod contains JavaScript, Sine's setting that allows JS from unofficial sources must be on.
 3. Open the mod's settings in Sine and switch on the tweaks you want.
 
