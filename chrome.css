@@ -200,7 +200,7 @@
   border: 0;
   overflow: visible;
   background: transparent;
-  color: var(--zen-colors-primary-foreground, CanvasText);
+  color: var(--toolbar-color, CanvasText);
 }
 
 #zen-tweaks-ctrltab:popover-open {
@@ -588,7 +588,7 @@
   background: color-mix(
     in srgb,
     var(--zen-colors-primary, Canvas) 82%,
-    var(--zen-colors-primary-foreground, CanvasText)
+    var(--toolbar-color, CanvasText)
   );
   box-shadow: 0 4px 10px -3px var(--zen-tweaks-ctrltab-shadow-color);
   transition: transform var(--zen-tweaks-ctrltab-duration) var(--zen-tweaks-ctrltab-spring);
@@ -625,8 +625,12 @@
   transform: none;
 }
 
-#zen-tweaks-ctrltab[zen-tweaks-ctrltab-layout="cards"] .zen-tweaks-ctrltab-title {
+#zen-tweaks-ctrltab[zen-tweaks-ctrltab-layout="cards"] .zen-tweaks-ctrltab-title,
+#zen-tweaks-ctrltab[zen-tweaks-ctrltab-layout="cards"] .zen-tweaks-ctrltab-sub {
   max-width: 100%;
+}
+
+#zen-tweaks-ctrltab[zen-tweaks-ctrltab-layout="cards"] .zen-tweaks-ctrltab-title {
   font-weight: 600;
 }
 
