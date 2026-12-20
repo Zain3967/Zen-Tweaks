@@ -153,5 +153,7 @@
     { "label": "Zen accent color", "value": "accent" },
     { "label": "Text color", "value": "text" }
   ]
-}
+},
+  { "type": "separator", "label": "History button animation", "margin": "15px 0 15px 0" },
+{ "type": "checkbox", "property": "zen-tweaks-historyanim-enabled", "label": "Play the Library’s History animation when hovering the sidebar History button", "defaultValue": true }
 ]
