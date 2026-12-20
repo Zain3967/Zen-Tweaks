@@ -25,6 +25,9 @@
     },
     "zen-tweaks-core.uc.js": { 
       "include": ["chrome://browser/content/browser.xhtml"] 
+    },
+    "zen-tweaks-cleardownloads.uc.js": {
+      "include": ["chrome://browser/content/browser.xhtml"] 
     }
   },
   "preferences": "preferences.json",
