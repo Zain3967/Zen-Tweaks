@@ -757,6 +757,16 @@
 }
 
 
-
+/* N. Clear downloads (zen-tweaks-cleardownloads) */
+:root[zen-tweaks-cleardownloads-enabled="false"] #zen-tweaks-cleardownloads-group {
+  display: none;
+}
+#zen-tweaks-cleardownloads-button[zen-tweaks-cleardownloads-armed] {
+  color: var(--zen-primary-color, currentColor);
+}
+#zen-tweaks-cleardownloads-button[zen-tweaks-cleardownloads-busy] {
+  opacity: 0.6;
+  pointer-events: none;
+}
 
 
