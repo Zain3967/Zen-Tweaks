@@ -769,4 +769,18 @@
   pointer-events: none;
 }
 
+/* ===== 06. LIBRARY MEDIA PREVIEW (zen-tweaks-librarypreview) ===== */
+:root {
+  --zen-tweaks-librarypreview-blur-amount: 12px;
+}
 
+/* Colors: Zen's variables instead of the fixed greys */
+:root[zen-tweaks-librarypreview-colors="true"] .zen-library-media-preview-panel {
+  background-color: var(--zen-colors-primary, Canvas) !important;
+  color: var(--toolbar-color, currentColor) !important;
+}
+
+/* Blur: frosted glass behind the preview */
+:root[zen-tweaks-librarypreview-blur="true"] .zen-library-media-preview-backdrop {
+  backdrop-filter: blur(var(--zen-tweaks-librarypreview-blur-amount)) !important;
+}
