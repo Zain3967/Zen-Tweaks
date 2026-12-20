@@ -1,0 +1,27 @@
+/* ===== 07. MENU BUTTON ICON (zen-tweaks-menuicon) ===== */
+:root {
+  /* Fallback for custom mode; the JS overrides this when a valid URL is set */
+  --zen-tweaks-menuicon-url: url("chrome://browser/skin/zen-icons/menu.svg");
+  /* Circles only, no background. The viewBox is cropped to the circles so the icon
+     fills its box like the other toolbar icons. Widen it to add padding.
+     The stroke color is irrelevant: a mask only uses the shape. */
+  --zen-tweaks-menuicon-zen-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='137 137 750 750' fill='none' stroke='black'%3E%3Ccircle cx='512' cy='512' r='340' stroke-width='70'/%3E%3Ccircle cx='512' cy='512' r='224.915' stroke-width='51'/%3E%3Ccircle cx='512' cy='512' r='129.018' stroke-width='31'/%3E%3C/svg%3E");
+}
+
+/* Zen icon: a mask shaped like the circles, painted with a Zen color variable */
+:root:has([zen-tweaks-menuicon-mode="zen"]) #PanelUI-menu-button .toolbarbutton-icon {
+  list-style-image: none !important;
+  background-color: var(--zen-primary-color, currentColor) !important;
+  mask-image: var(--zen-tweaks-menuicon-zen-mask) !important;
+  mask-size: contain !important;
+  mask-position: center !important;
+  mask-repeat: no-repeat !important;
+}
+:root:has([zen-tweaks-menuicon-mode="zen"]):has([zen-tweaks-menuicon-color="text"]) #PanelUI-menu-button .toolbarbutton-icon {
+  background-color: var(--toolbar-color, currentColor) !important;
+}
+
+/* Custom: the image is shown as it is (no recoloring) */
+:root:has([zen-tweaks-menuicon-mode="custom"]) #PanelUI-menu-button .toolbarbutton-icon {
+  list-style-image: var(--zen-tweaks-menuicon-url) !important;
+}
