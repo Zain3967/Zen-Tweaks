@@ -13,6 +13,10 @@ A [Sine](https://github.com/CosmoCreeper/Sine) mod for [Zen Browser](https://zen
 - **Menu button icon:** changes the application menu icon. Use Zen's default, a three-circle Zen icon (accent or text color), or your own image from a URL or file path.
 - **History button animation:** plays the Library's History animation when you hover the sidebar History button.
 - **Clear downloads:** adds a "Clean up" button to the Library's Downloads filter panel. It removes finished, failed and canceled entries, or only entries whose file is missing. Active downloads are never touched. Click twice to confirm.
+- **URL bar animations:** twelve opening animations for the floating URL bar. Inspired by the idea in Wireframe 2.0, written from scratch.
+- **URL bar blur:** keep Zen's default, blur the page behind the URL bar, or turn blur off.
+- **URL bar suggestions:** one soft highlight for both mouse and arrow keys, with readable addresses.
+- **URL bar address:** show only the main domain until you focus the bar, aligned left or centered.
 
 ## Ctrl+Tab shortcuts
 
