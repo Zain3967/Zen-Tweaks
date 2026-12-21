@@ -1,0 +1,18 @@
+/* Zen Tweaks - blur behind the floating urlbar */
+:root {
+  --zen-tweaks-urlbarblur-amount: 14px;
+}
+
+/* Blur the web page while the floating urlbar is open */
+:root:has([zen-tweaks-urlbarblur-mode="page"]) #tabbrowser-tabpanels {
+  transition: filter 0.25s ease;
+}
+:root:has([zen-tweaks-urlbarblur-mode="page"]):has(#urlbar[open][zen-floating-urlbar="true"]) #tabbrowser-tabpanels {
+  filter: blur(var(--zen-tweaks-urlbarblur-amount));
+}
+
+/* No blur: solid urlbar, sharp page */
+:root:has([zen-tweaks-urlbarblur-mode="none"]) #urlbar[open][zen-floating-urlbar="true"] > .urlbar-background {
+  backdrop-filter: none !important;
+  background-color: var(--zen-colors-primary, Canvas) !important;
+}
