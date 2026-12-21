@@ -83,3 +83,8 @@
   0% { opacity: 0; translate: -50% 40px; scale: 0.6; }
   60% { opacity: 1; translate: -50% -4px; scale: 1.02; }
 }
+/* Stop other mods lifting the urlbar on hover */
+:root[zen-tweaks-urlbarlift-disabled="true"] #urlbar#urlbar:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
