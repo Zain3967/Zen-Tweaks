@@ -9,28 +9,23 @@
 :root[zen-tweaks-urlbarrows-enabled="true"] #urlbar#urlbar {
   & .urlbarView-row {
     border-radius: 10px !important;
-    background-color: transparent !important;
-    color: var(--toolbar-color, currentColor) !important;
-    transition: background-color 0.15s ease, box-shadow 0.15s ease;
-  }
-  & .urlbarView-row-inner { background: transparent !important; }
-
-  & .urlbarView-row:is(:hover, [selected]) {
-    background-color: var(--zen-tweaks-urlbarrows-bg) !important;
-    box-shadow: inset 0 0 0 1px var(--zen-tweaks-urlbarrows-edge);
-  }
-  & .urlbarView-row:is(:hover, [selected]) :is(.urlbarView-title, .urlbarView-title *, .urlbarView-action) {
+    background: transparent !important;
+    box-shadow: none !important;
+    transition: none !important;
     color: var(--toolbar-color, currentColor) !important;
   }
-  & .urlbarView-row:is(:hover, [selected]) :is(.urlbarView-url, .urlbarView-url *, .urlbarView-title-separator::before) {
+  & .urlbarView-row:hover { transform: none !important; }
+  & .urlbarView-row-inner, & .urlbarView-row .urlbarView-favicon { background: transparent !important; }
+  & .urlbarView-row :is(.urlbarView-title, .urlbarView-title *, .urlbarView-action) {
+    color: var(--toolbar-color, currentColor) !important;
+  }
+  & .urlbarView-row :is(.urlbarView-url, .urlbarView-url *, .urlbarView-title-separator::before) {
     color: var(--zen-tweaks-urlbarrows-url) !important;
   }
-  & .urlbarView-row:hover .urlbarView-favicon { background-color: transparent !important; }
 
-  /* Mouse in use: the keyboard row keeps only a thin marker, so you can
-     still see what Enter will open. */
-  &[zen-tweaks-urlbarrows-mouse] .urlbarView-results:has(.urlbarView-row:hover) .urlbarView-row[selected]:not(:hover) {
-    background-color: transparent !important;
-    box-shadow: inset 3px 0 0 var(--zen-tweaks-urlbarrows-edge);
+  &[zen-tweaks-urlbarrows-mouse] .urlbarView-row:hover,
+  &:not([zen-tweaks-urlbarrows-mouse]) .urlbarView-row[selected],
+  &[zen-tweaks-urlbarrows-mouse] .urlbarView-results:not(:has(.urlbarView-row:hover)) .urlbarView-row[selected] {
+    background: var(--zen-tweaks-urlbarrows-bg) !important;
   }
 }
