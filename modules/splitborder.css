@@ -1,0 +1,8 @@
+/* Zen Tweaks - split view focused border color.
+   !important is needed to beat Zen's own value. */
+:root:has([zen-tweaks-splitborder-color="accent"]) #tabbrowser-tabpanels[zen-split-view="true"] > [zen-split="true"] {
+  --zen-active-split-outline-color: var(--zen-primary-color, currentColor) !important;
+}
+:root:has([zen-tweaks-splitborder-color="text"]) #tabbrowser-tabpanels[zen-split-view="true"] > [zen-split="true"] {
+  --zen-active-split-outline-color: var(--toolbar-color, currentColor) !important;
+}
