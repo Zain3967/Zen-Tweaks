@@ -1,0 +1,28 @@
+/* Zen Tweaks - domain only and text alignment while the urlbar is not focused */
+.zen-tweaks-urlbardomain-label { display: none; }
+
+:root[zen-tweaks-urlbardomain-enabled="true"] #urlbar[zen-tweaks-urlbardomain-ready]:not([focused], [open])[pageproxystate="valid"] {
+  & .urlbar-input-box { position: relative; }
+  & .urlbar-input { opacity: 0 !important; }
+  & .zen-tweaks-urlbardomain-label {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+}
+
+/* Centered: measure from the whole bar, not just the text box */
+:root:has([zen-tweaks-urlbaralign-mode="center"]) #urlbar:not([focused], [open]) {
+  & .urlbar-input { text-align: center !important; }
+  & .urlbar-input-container { position: relative; }
+  & .urlbar-input-box { position: static !important; }
+  & .zen-tweaks-urlbardomain-label { justify-content: center; }
+}
+:root:has([zen-tweaks-urlbaralign-mode="left"]) #urlbar:not([focused], [open]) {
+  & .urlbar-input { text-align: left !important; }
+  & .zen-tweaks-urlbardomain-label { justify-content: flex-start; }
+}
