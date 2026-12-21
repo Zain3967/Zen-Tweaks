@@ -160,6 +160,7 @@
   {"type": "separator", "label": "URL bar opening animation", "margin": "15px 0 15px 0"},
   {"type": "checkbox", "property": "zen-tweaks-urlbaranim-enabled", "label": "Animate the floating URL bar when it opens", "defaultValue": false},
   {"type": "dropdown", "property": "zen-tweaks-urlbaranim-effect", "label": "Animation", "defaultValue": "rise", "options": [{"label": "Rise", "value": "rise"}, {"label": "Magnetic lift", "value": "lift"}, {"label": "Pop", "value": "pop"}, {"label": "Drop", "value": "drop"}, {"label": "Flash", "value": "flash"}, {"label": "Soft warp", "value": "warp"}, {"label": "Unfold", "value": "unfold"}, {"label": "Glitch", "value": "glitch"}, {"label": "Spiral", "value": "spiral"}, {"label": "Slam", "value": "slam"}, {"label": "Bouncy drop", "value": "bounce"}, {"label": "Depth", "value": "depth"}]},
+  {"type": "checkbox", "property": "zen-tweaks-urlbarlift-disabled", "label": "Stop the URL bar lifting on hover", "defaultValue": true},
   {"type": "separator", "label": "URL bar background blur", "margin": "15px 0 15px 0"},
   {"type": "dropdown", "property": "zen-tweaks-urlbarblur-mode", "label": "Blur behind the floating URL bar", "defaultValue": "native", "options": [{"label": "Zen’s default", "value": "native"}, {"label": "Blur the page behind", "value": "page"}, {"label": "No blur", "value": "none"}]},
   {"type": "separator", "label": "URL bar suggestions", "margin": "15px 0 15px 0"},
