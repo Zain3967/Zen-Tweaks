@@ -4,7 +4,7 @@
 }
 
 /* Blur only the page, or nothing */
-:root:has([zen-tweaks-urlbarblur-mode="page"], [zen-tweaks-urlbarblur-mode="none"]) {
+:root:has([zen-tweaks-urlbarblur-mode="page"]) {
   & #browser#browser .browserStack { filter: none !important; }
   & #urlbar#urlbar[open] > .urlbar-background {
     backdrop-filter: none !important;
@@ -21,7 +21,7 @@
   scale: none !important;
 }
 :root[zen-tweaks-urlbarzoom-enabled="true"]:has(#urlbar[open][zen-floating-urlbar="true"]) #browser#browser .browserStack {
-  scale: 1.075 !important;
+  scale: var(--zen-tweaks-urlbarzoom-amount, 1.075) !important;
 }
 @media (prefers-reduced-motion: reduce) {
   #browser#browser .browserStack { transition: none; }
