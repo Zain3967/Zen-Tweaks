@@ -155,5 +155,16 @@
   ]
 },
   { "type": "separator", "label": "History button animation", "margin": "15px 0 15px 0" },
-{ "type": "checkbox", "property": "zen-tweaks-historyanim-enabled", "label": "Play the Library’s History animation when hovering the sidebar History button", "defaultValue": true }
+{ "type": "checkbox", "property": "zen-tweaks-historyanim-enabled", "label": "Play the Library’s History animation when hovering the sidebar History button", "defaultValue": true },
+
+  {"type": "separator", "label": "URL bar opening animation", "margin": "15px 0 15px 0"},
+  {"type": "checkbox", "property": "zen-tweaks-urlbaranim-enabled", "label": "Animate the floating URL bar when it opens", "defaultValue": false},
+  {"type": "dropdown", "property": "zen-tweaks-urlbaranim-effect", "label": "Animation", "defaultValue": "rise", "options": [{"label": "Rise", "value": "rise"}, {"label": "Magnetic lift", "value": "lift"}, {"label": "Pop", "value": "pop"}, {"label": "Drop", "value": "drop"}, {"label": "Flash", "value": "flash"}, {"label": "Soft warp", "value": "warp"}, {"label": "Unfold", "value": "unfold"}, {"label": "Glitch", "value": "glitch"}, {"label": "Spiral", "value": "spiral"}, {"label": "Slam", "value": "slam"}, {"label": "Bouncy drop", "value": "bounce"}, {"label": "Depth", "value": "depth"}]},
+  {"type": "separator", "label": "URL bar background blur", "margin": "15px 0 15px 0"},
+  {"type": "dropdown", "property": "zen-tweaks-urlbarblur-mode", "label": "Blur behind the floating URL bar", "defaultValue": "native", "options": [{"label": "Zen’s default", "value": "native"}, {"label": "Blur the page behind", "value": "page"}, {"label": "No blur", "value": "none"}]},
+  {"type": "separator", "label": "URL bar suggestions", "margin": "15px 0 15px 0"},
+  {"type": "checkbox", "property": "zen-tweaks-urlbarrows-enabled", "label": "Use a soft highlight for mouse and keyboard selection", "defaultValue": false},
+  {"type": "separator", "label": "URL bar address", "margin": "15px 0 15px 0"},
+  {"type": "checkbox", "property": "zen-tweaks-urlbardomain-enabled", "label": "Show only the main domain when the URL bar is not focused", "defaultValue": false},
+  {"type": "dropdown", "property": "zen-tweaks-urlbaralign-mode", "label": "Address alignment when not focused", "defaultValue": "native", "options": [{"label": "Zen’s default", "value": "native"}, {"label": "Left", "value": "left"}, {"label": "Center", "value": "center"}]}
 ]
