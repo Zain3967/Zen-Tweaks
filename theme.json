@@ -17,7 +17,7 @@
     "zen-tweaks-ctrltab.uc.js": {
       "include": ["chrome://browser/content/browser.xhtml"]
     },
-    "zen-tweaks-settings.uc.js": {
+    "scripts/zen-tweaks-settings.uc.js": {
       "include": ["chrome://browser/content/browser.xhtml"] 
     },
     "zen-tweaks-newtab.uc.js": { 
