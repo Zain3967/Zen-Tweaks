@@ -40,6 +40,9 @@
     },
     "scripts/zen-tweaks-urlbartext.uc.js": {
   "include": ["chrome://browser/content/browser.xhtml"]
+    },
+    "scripts/zen-tweaks-values.uc.js": {
+  "include": ["chrome://browser/content/browser.xhtml"]
 }
   },
   "preferences": "preferences.json",
