@@ -6,17 +6,14 @@
 (() => {
   try { window.__zenTweaksUrlbarRows?.dispose(); } catch {}
 
-  const MOUSE = "zen-tweaks-urlbarrows-mouse";
+   const KEYS = "zen-tweaks-urlbarrows-keys";
   const urlbar = document.getElementById("urlbar");
   if (!urlbar) return;
 
-  const onMove = e => {
-    if (e.target.closest?.(".urlbarView-row")) urlbar.setAttribute(MOUSE, "");
-  };
+  const onMove = () => urlbar.removeAttribute(KEYS);
   const onKey = e => {
-    if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Tab"].includes(e.key)) {
-      urlbar.removeAttribute(MOUSE);
-    }
+    const nav = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Tab"];
+    urlbar.toggleAttribute(KEYS, nav.includes(e.key));
   };
   urlbar.addEventListener("mousemove", onMove);
   window.addEventListener("keydown", onKey, true);
@@ -25,7 +22,7 @@
     dispose() {
       urlbar.removeEventListener("mousemove", onMove);
       window.removeEventListener("keydown", onKey, true);
-      urlbar.removeAttribute(MOUSE);
+      urlbar.removeAttribute(KEYS);
     },
   };
 })();
