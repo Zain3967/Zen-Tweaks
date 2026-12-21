@@ -1,0 +1,133 @@
+/* ===== caret ==================================================== */
+
+/* Defaults. Sine preferences override these below. */
+:root {
+    --zen-tweaks-caret-enabled: 1;
+    --zen-tweaks-caret-shape: line;
+    --zen-tweaks-caret-thickness: 2px;
+    --zen-tweaks-caret-glide: 120ms;
+    --zen-tweaks-caret-ease: cubic-bezier(0.2, 0.9, 0.3, 1);
+
+    /* Native caret color for every field the custom caret can't cover
+       (number, password, textarea, popups that fail). Accent by default. */
+    caret-color: var(--zen-primary-color, auto);
+}
+
+/* Preferences arrive as attributes on the mod's theme element. The attribute
+   names are unique to this mod, so no element id is needed. */
+:root:has([zen-tweaks-caret-shape="block"])     { --zen-tweaks-caret-shape: block; }
+:root:has([zen-tweaks-caret-shape="underline"]) { --zen-tweaks-caret-shape: underline; }
+:root:has([zen-tweaks-caret-shape="outline"])   { --zen-tweaks-caret-shape: outline; }
+:root:has([zen-tweaks-caret-shape="line"])      { --zen-tweaks-caret-shape: line; }
+
+:root:has([zen-tweaks-caret-thickness="1px"]) { --zen-tweaks-caret-thickness: 1px; }
+:root:has([zen-tweaks-caret-thickness="2px"]) { --zen-tweaks-caret-thickness: 2px; }
+:root:has([zen-tweaks-caret-thickness="3px"]) { --zen-tweaks-caret-thickness: 3px; }
+:root:has([zen-tweaks-caret-thickness="4px"]) { --zen-tweaks-caret-thickness: 4px; }
+:root:has([zen-tweaks-caret-thickness="5px"]) { --zen-tweaks-caret-thickness: 5px; }
+:root:has([zen-tweaks-caret-thickness="6px"]) { --zen-tweaks-caret-thickness: 6px; }
+:root:has([zen-tweaks-caret-thickness="7px"]) { --zen-tweaks-caret-thickness: 7px; }
+:root:has([zen-tweaks-caret-thickness="8px"]) { --zen-tweaks-caret-thickness: 8px; }
+
+:root:has([zen-tweaks-caret-glide="0ms"])   { --zen-tweaks-caret-glide: 0ms; }
+:root:has([zen-tweaks-caret-glide="80ms"])  { --zen-tweaks-caret-glide: 80ms; }
+:root:has([zen-tweaks-caret-glide="120ms"]) { --zen-tweaks-caret-glide: 120ms; }
+:root:has([zen-tweaks-caret-glide="200ms"]) { --zen-tweaks-caret-glide: 200ms; }
+:root:has([zen-tweaks-caret-glide="320ms"]) { --zen-tweaks-caret-glide: 320ms; }
+
+/* Native caret color follows the color setting too. "Text color" uses auto,
+   which is each field's own text color. */
+:root:has([zen-tweaks-caret-color-source="text"]) {
+    caret-color: auto;
+}
+:root:has([zen-tweaks-caret-color-source="custom"]) {
+    caret-color: var(--zen-tweaks-caret-custom-color, var(--zen-primary-color, auto));
+}
+
+/* Master switch. Keep this after the color rules so it wins. */
+:root[zen-tweaks-caret-enabled="false"] {
+    --zen-tweaks-caret-enabled: 0;
+    caret-color: auto;
+}
+
+/* The anchor sits in the window, or inside a popup when the field is in one,
+   and the JS positions the caret relative to it. */
+#zen-tweaks-caret-anchor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
+    z-index: 2147483647;
+}
+#zen-tweaks-caret-anchor[data-host="window"] {
+    position: fixed;
+}
+
+/* The caret. The JS sets translate, --zen-tweaks-caret-cw (character width),
+   --zen-tweaks-caret-lh (line height) and --zen-tweaks-caret-field-color. */
+#zen-tweaks-caret {
+    --zen-tweaks-caret-current: var(--zen-primary-color, currentColor);
+    position: absolute;
+    top: 0;
+    left: 0;
+    box-sizing: border-box;
+    width: var(--zen-tweaks-caret-thickness);
+    height: var(--zen-tweaks-caret-lh, 1.2em);
+    background: var(--zen-tweaks-caret-current);
+    border-radius: 1px;
+    pointer-events: none;
+    /* width and height also transition because they change per character.
+       It's one tiny element, so the layout cost is negligible. */
+    transition:
+        translate var(--zen-tweaks-caret-glide) var(--zen-tweaks-caret-ease),
+        width var(--zen-tweaks-caret-glide) var(--zen-tweaks-caret-ease),
+        height var(--zen-tweaks-caret-glide) var(--zen-tweaks-caret-ease);
+    animation: zen-tweaks-caret-blink 1.1s steps(1) infinite;
+    will-change: translate;
+}
+
+:root:has([zen-tweaks-caret-color-source="text"]) #zen-tweaks-caret {
+    --zen-tweaks-caret-current: var(--zen-tweaks-caret-field-color, currentColor);
+}
+:root:has([zen-tweaks-caret-color-source="custom"]) #zen-tweaks-caret {
+    --zen-tweaks-caret-current: var(--zen-tweaks-caret-custom-color, var(--zen-primary-color, currentColor));
+}
+
+#zen-tweaks-caret.zen-tweaks-caret-instant { transition: none; }
+#zen-tweaks-caret.zen-tweaks-caret-steady  { animation: none; }
+#zen-tweaks-caret.zen-tweaks-caret-hidden  { visibility: hidden; }
+
+#zen-tweaks-caret[data-shape="block"] {
+    width: var(--zen-tweaks-caret-cw, 8px);
+    background: color-mix(in srgb, var(--zen-tweaks-caret-current) 60%, transparent);
+    border-radius: 2px;
+}
+
+#zen-tweaks-caret[data-shape="underline"] {
+    width: var(--zen-tweaks-caret-cw, 8px);
+    height: var(--zen-tweaks-caret-thickness);
+    transform: translateY(calc(var(--zen-tweaks-caret-lh, 1.2em) - var(--zen-tweaks-caret-thickness)));
+}
+
+#zen-tweaks-caret[data-shape="outline"] {
+    width: var(--zen-tweaks-caret-cw, 8px);
+    background: transparent;
+    border: max(1px, calc(var(--zen-tweaks-caret-thickness) / 2)) solid var(--zen-tweaks-caret-current);
+    border-radius: 2px;
+}
+
+@keyframes zen-tweaks-caret-blink {
+    0%, 49%   { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #zen-tweaks-caret {
+        transition: none !important;
+        animation: none !important;
+    }
+}
