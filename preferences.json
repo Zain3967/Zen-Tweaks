@@ -163,6 +163,7 @@
   {"type": "checkbox", "property": "zen-tweaks-urlbarlift-disabled", "label": "Stop the URL bar lifting on hover", "defaultValue": true},
   {"type": "separator", "label": "URL bar background blur", "margin": "15px 0 15px 0"},
   {"type": "dropdown", "property": "zen-tweaks-urlbarblur-mode", "label": "Blur behind the floating URL bar", "defaultValue": "native", "options": [{"label": "Zen’s default", "value": "native"}, {"label": "Blur the page behind", "value": "page"}, {"label": "No blur", "value": "none"}]},
+  {"type": "checkbox", "property": "zen-tweaks-urlbarzoom-enabled", "label": "Zoom the page while the floating URL bar is open", "defaultValue": false},
   {"type": "separator", "label": "URL bar suggestions", "margin": "15px 0 15px 0"},
   {"type": "checkbox", "property": "zen-tweaks-urlbarrows-enabled", "label": "Use a soft highlight for mouse and keyboard selection", "defaultValue": false},
   {"type": "separator", "label": "URL bar address", "margin": "15px 0 15px 0"},
