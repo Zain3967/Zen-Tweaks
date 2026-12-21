@@ -2,7 +2,7 @@
    Mouse and arrow keys share one look. The !important and doubled id are
    needed to beat Zen's selected-row rules and other mods' hover rules. */
 :root {
-  --zen-tweaks-urlbarrows-bg: color-mix(in srgb, var(--zen-primary-color, currentColor) 18%, transparent);
+   --zen-tweaks-urlbarrows-bg: color-mix(in srgb, var(--zen-tweaks-urlbarrows-color, var(--zen-primary-color, currentColor)) 18%, transparent);
   --zen-tweaks-urlbarrows-edge: color-mix(in srgb, var(--zen-primary-color, currentColor) 45%, transparent);
   --zen-tweaks-urlbarrows-url: color-mix(in srgb, var(--zen-primary-color, currentColor) 55%, var(--toolbar-color, currentColor));
 }
