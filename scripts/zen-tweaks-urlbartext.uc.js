@@ -42,12 +42,13 @@
   const observer = new MutationObserver(apply);
   observer.observe(input, { attributeFilter: ["placeholder"] });
   observer.observe(urlbar, { attributeFilter: ["searchmode"] });
-  Services.prefs.addObserver(PREF, apply);
+  const NAMES = [PREF + "mode", PREF + "custom"];
+  NAMES.forEach(n => Services.prefs.addObserver(n, apply));
   apply();
 
   const dispose = () => {
     observer.disconnect();
-    Services.prefs.removeObserver(PREF, apply);
+    NAMES.forEach(n => Services.prefs.removeObserver(n, apply));
     if (ours !== null && zen !== null) input.setAttribute("placeholder", zen);
   };
   window.addEventListener("unload", dispose, { once: true });
