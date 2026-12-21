@@ -20,21 +20,6 @@
 :root:has([zen-tweaks-caret-shape="outline"])   { --zen-tweaks-caret-shape: outline; }
 :root:has([zen-tweaks-caret-shape="line"])      { --zen-tweaks-caret-shape: line; }
 
-:root:has([zen-tweaks-caret-thickness="1px"]) { --zen-tweaks-caret-thickness: 1px; }
-:root:has([zen-tweaks-caret-thickness="2px"]) { --zen-tweaks-caret-thickness: 2px; }
-:root:has([zen-tweaks-caret-thickness="3px"]) { --zen-tweaks-caret-thickness: 3px; }
-:root:has([zen-tweaks-caret-thickness="4px"]) { --zen-tweaks-caret-thickness: 4px; }
-:root:has([zen-tweaks-caret-thickness="5px"]) { --zen-tweaks-caret-thickness: 5px; }
-:root:has([zen-tweaks-caret-thickness="6px"]) { --zen-tweaks-caret-thickness: 6px; }
-:root:has([zen-tweaks-caret-thickness="7px"]) { --zen-tweaks-caret-thickness: 7px; }
-:root:has([zen-tweaks-caret-thickness="8px"]) { --zen-tweaks-caret-thickness: 8px; }
-
-:root:has([zen-tweaks-caret-glide="0ms"])   { --zen-tweaks-caret-glide: 0ms; }
-:root:has([zen-tweaks-caret-glide="80ms"])  { --zen-tweaks-caret-glide: 80ms; }
-:root:has([zen-tweaks-caret-glide="120ms"]) { --zen-tweaks-caret-glide: 120ms; }
-:root:has([zen-tweaks-caret-glide="200ms"]) { --zen-tweaks-caret-glide: 200ms; }
-:root:has([zen-tweaks-caret-glide="320ms"]) { --zen-tweaks-caret-glide: 320ms; }
-
 /* Native caret color follows the color setting too. "Text color" uses auto,
    which is each field's own text color. */
 :root:has([zen-tweaks-caret-color-source="text"]) {
