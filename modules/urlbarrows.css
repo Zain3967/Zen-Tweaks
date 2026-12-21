@@ -23,9 +23,8 @@
     color: var(--zen-tweaks-urlbarrows-url) !important;
   }
 
-  &[zen-tweaks-urlbarrows-mouse] .urlbarView-row:hover,
-  &:not([zen-tweaks-urlbarrows-mouse]) .urlbarView-row[selected],
-  &[zen-tweaks-urlbarrows-mouse] .urlbarView-results:not(:has(.urlbarView-row:hover)) .urlbarView-row[selected] {
+  &:not([zen-tweaks-urlbarrows-keys]) .urlbarView-row:hover,
+  &[zen-tweaks-urlbarrows-keys] .urlbarView-row[selected] {
     background: var(--zen-tweaks-urlbarrows-bg) !important;
   }
 }
