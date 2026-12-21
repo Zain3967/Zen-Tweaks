@@ -1,0 +1,92 @@
+/* Zen Tweaks - floating urlbar opening animations.
+   Zen centers the bar with `translate`, so these only animate `transform`. */
+:root {
+  --zen-tweaks-urlbaranim-name: zen-tweaks-rise;
+  --zen-tweaks-urlbaranim-time: 240ms;
+  --zen-tweaks-urlbaranim-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+:root:has([zen-tweaks-urlbaranim-effect="lift"])    { --zen-tweaks-urlbaranim-name: zen-tweaks-lift;    --zen-tweaks-urlbaranim-time: 260ms; }
+:root:has([zen-tweaks-urlbaranim-effect="pop"])     { --zen-tweaks-urlbaranim-name: zen-tweaks-pop;     --zen-tweaks-urlbaranim-time: 300ms; }
+:root:has([zen-tweaks-urlbaranim-effect="drop"])    { --zen-tweaks-urlbaranim-name: zen-tweaks-drop;    --zen-tweaks-urlbaranim-time: 280ms; }
+:root:has([zen-tweaks-urlbaranim-effect="flash"])   { --zen-tweaks-urlbaranim-name: zen-tweaks-flash;   --zen-tweaks-urlbaranim-time: 260ms; }
+:root:has([zen-tweaks-urlbaranim-effect="warp"])    { --zen-tweaks-urlbaranim-name: zen-tweaks-warp;    --zen-tweaks-urlbaranim-time: 320ms; }
+:root:has([zen-tweaks-urlbaranim-effect="unfold"])  { --zen-tweaks-urlbaranim-name: zen-tweaks-unfold;  --zen-tweaks-urlbaranim-time: 340ms; }
+:root:has([zen-tweaks-urlbaranim-effect="glitch"])  { --zen-tweaks-urlbaranim-name: zen-tweaks-glitch;  --zen-tweaks-urlbaranim-time: 360ms; --zen-tweaks-urlbaranim-ease: linear; }
+:root:has([zen-tweaks-urlbaranim-effect="spiral"])  { --zen-tweaks-urlbaranim-name: zen-tweaks-spiral;  --zen-tweaks-urlbaranim-time: 520ms; }
+:root:has([zen-tweaks-urlbaranim-effect="slam"])    { --zen-tweaks-urlbaranim-name: zen-tweaks-slam;    --zen-tweaks-urlbaranim-time: 320ms; }
+:root:has([zen-tweaks-urlbaranim-effect="bounce"])  { --zen-tweaks-urlbaranim-name: zen-tweaks-bounce;  --zen-tweaks-urlbaranim-time: 600ms; --zen-tweaks-urlbaranim-ease: ease-out; }
+:root:has([zen-tweaks-urlbaranim-effect="depth"])   { --zen-tweaks-urlbaranim-name: zen-tweaks-depth;   --zen-tweaks-urlbaranim-time: 560ms; }
+
+:root[zen-tweaks-urlbaranim-enabled="true"] #urlbar[open][zen-floating-urlbar="true"] {
+  animation: var(--zen-tweaks-urlbaranim-name) var(--zen-tweaks-urlbaranim-time) var(--zen-tweaks-urlbaranim-ease) backwards !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[zen-tweaks-urlbaranim-enabled="true"] #urlbar[open][zen-floating-urlbar="true"] {
+    animation: zen-tweaks-fade 150ms ease !important;
+  }
+}
+
+@keyframes zen-tweaks-fade { from { opacity: 0; } }
+@keyframes zen-tweaks-rise { from { opacity: 0; transform: translateY(56px) scale(0.97); } }
+@keyframes zen-tweaks-lift {
+  0%   { opacity: 0; transform: translateY(44px) scale(0.93); }
+  65%  { opacity: 1; transform: translateY(-7px) scale(1.015); }
+  100% { transform: none; }
+}
+@keyframes zen-tweaks-pop {
+  0%   { opacity: 0; transform: scale(0.8); }
+  55%  { opacity: 1; transform: scale(1.06); }
+  78%  { transform: scale(0.985); }
+  100% { transform: none; }
+}
+@keyframes zen-tweaks-drop {
+  0%   { opacity: 0; transform: translateY(-52px) scale(1.04); }
+  68%  { opacity: 1; transform: translateY(8px); }
+  100% { transform: none; }
+}
+@keyframes zen-tweaks-flash {
+  0%   { opacity: 0; transform: scale(0.97); filter: brightness(2.2); }
+  45%  { opacity: 1; filter: brightness(1.25); }
+  100% { transform: none; filter: brightness(1); }
+}
+@keyframes zen-tweaks-warp {
+  0%   { opacity: 0; transform: scale(1.1, 0.92) skewX(7deg); filter: blur(5px); }
+  60%  { opacity: 1; transform: scale(0.985, 1.01) skewX(-2deg); filter: blur(0); }
+  100% { transform: none; }
+}
+@keyframes zen-tweaks-unfold {
+  0%   { opacity: 0; transform: perspective(900px) translateY(-24px) rotateX(-75deg); }
+  70%  { opacity: 1; transform: perspective(900px) translateY(0) rotateX(9deg); }
+  100% { transform: perspective(900px) rotateX(0deg); }
+}
+@keyframes zen-tweaks-glitch {
+  0%   { opacity: 0;   transform: translate(-14px, 18px) skewX(10deg); }
+  18%  { opacity: 1;   transform: translate(9px, -5px) skewX(-7deg); }
+  34%  { opacity: 0.5; transform: translate(-6px, 3px) skewX(5deg); }
+  52%  { opacity: 1;   transform: translate(4px, -2px); }
+  70%  { transform: translate(-2px, 0) skewX(-2deg); }
+  100% { transform: none; }
+}
+@keyframes zen-tweaks-spiral {
+  0%   { opacity: 0; transform: translateY(90px) rotate(-300deg) scale(0.3); }
+  70%  { opacity: 1; transform: translateY(-8px) rotate(10deg) scale(1.05); }
+  100% { transform: none; }
+}
+@keyframes zen-tweaks-slam {
+  0%   { opacity: 0; transform: translateY(84px) rotate(-2.5deg); }
+  55%  { opacity: 1; transform: translateY(-9px) rotate(1.5deg) scale(1.04); }
+  80%  { transform: translateY(3px) scale(0.99); }
+  100% { transform: none; }
+}
+@keyframes zen-tweaks-bounce {
+  0%   { opacity: 0; transform: translateY(-110px) scale(0.94, 1.25); }
+  45%  { opacity: 1; transform: translateY(12px) scale(1.03, 0.9); }
+  68%  { transform: translateY(-7px) scale(0.99, 1.04); }
+  85%  { transform: translateY(3px) scale(1.005, 0.985); }
+  100% { transform: none; }
+}
+@keyframes zen-tweaks-depth {
+  0%   { opacity: 0; transform: perspective(900px) translate3d(0, 50px, -900px) rotateX(40deg); }
+  60%  { opacity: 1; transform: perspective(900px) translate3d(0, -4px, 40px) rotateX(-4deg); }
+  100% { transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg); }
+}
