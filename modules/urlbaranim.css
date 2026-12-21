@@ -26,67 +26,60 @@
   }
 }
 
+/* "-50%" keeps Zen's horizontal centering */
 @keyframes zen-tweaks-fade { from { opacity: 0; } }
-@keyframes zen-tweaks-rise { from { opacity: 0; transform: translateY(56px) scale(0.97); } }
+@keyframes zen-tweaks-rise { from { opacity: 0; translate: -50% 56px; scale: 0.97; } }
 @keyframes zen-tweaks-lift {
-  0%   { opacity: 0; transform: translateY(44px) scale(0.93); }
-  65%  { opacity: 1; transform: translateY(-7px) scale(1.015); }
-  100% { transform: none; }
+  0% { opacity: 0; translate: -50% 44px; scale: 0.93; }
+  65% { opacity: 1; translate: -50% -7px; scale: 1.015; }
 }
 @keyframes zen-tweaks-pop {
-  0%   { opacity: 0; transform: scale(0.8); }
-  55%  { opacity: 1; transform: scale(1.06); }
-  78%  { transform: scale(0.985); }
-  100% { transform: none; }
+  0% { opacity: 0; scale: 0.8; }
+  55% { opacity: 1; scale: 1.05; }
+  78% { scale: 0.99; }
 }
 @keyframes zen-tweaks-drop {
-  0%   { opacity: 0; transform: translateY(-52px) scale(1.04); }
-  68%  { opacity: 1; transform: translateY(8px); }
-  100% { transform: none; }
+  0% { opacity: 0; translate: -50% -52px; scale: 1.04; }
+  68% { opacity: 1; translate: -50% 8px; }
 }
 @keyframes zen-tweaks-flash {
-  0%   { opacity: 0; transform: scale(0.97); filter: brightness(2.2); }
-  45%  { opacity: 1; filter: brightness(1.25); }
-  100% { transform: none; filter: brightness(1); }
+  0% { opacity: 0; scale: 1.06; }
+  35% { opacity: 1; scale: 0.99; }
+  55% { opacity: 0.6; }
 }
 @keyframes zen-tweaks-warp {
-  0%   { opacity: 0; transform: scale(1.1, 0.92) skewX(7deg); filter: blur(5px); }
-  60%  { opacity: 1; transform: scale(0.985, 1.01) skewX(-2deg); filter: blur(0); }
-  100% { transform: none; }
+  0% { opacity: 0; scale: 1.18 0.82; }
+  55% { opacity: 1; scale: 0.96 1.05; }
+  80% { scale: 1.015 0.99; }
 }
 @keyframes zen-tweaks-unfold {
-  0%   { opacity: 0; transform: perspective(900px) translateY(-24px) rotateX(-75deg); }
-  70%  { opacity: 1; transform: perspective(900px) translateY(0) rotateX(9deg); }
-  100% { transform: perspective(900px) rotateX(0deg); }
+  0% { opacity: 0; scale: 1 0.3; transform-origin: top; }
+  70% { opacity: 1; scale: 1 1.04; transform-origin: top; }
+  100% { transform-origin: top; }
 }
 @keyframes zen-tweaks-glitch {
-  0%   { opacity: 0;   transform: translate(-14px, 18px) skewX(10deg); }
-  18%  { opacity: 1;   transform: translate(9px, -5px) skewX(-7deg); }
-  34%  { opacity: 0.5; transform: translate(-6px, 3px) skewX(5deg); }
-  52%  { opacity: 1;   transform: translate(4px, -2px); }
-  70%  { transform: translate(-2px, 0) skewX(-2deg); }
-  100% { transform: none; }
+  0% { opacity: 0; translate: calc(-50% - 14px) 18px; }
+  18% { opacity: 1; translate: calc(-50% + 9px) -5px; }
+  34% { opacity: 0.5; translate: calc(-50% - 6px) 3px; }
+  52% { opacity: 1; translate: calc(-50% + 4px) -2px; }
+  70% { translate: calc(-50% - 2px) 0; }
 }
 @keyframes zen-tweaks-spiral {
-  0%   { opacity: 0; transform: translateY(90px) rotate(-300deg) scale(0.3); }
-  70%  { opacity: 1; transform: translateY(-8px) rotate(10deg) scale(1.05); }
-  100% { transform: none; }
+  0% { opacity: 0; translate: -50% 90px; rotate: -300deg; scale: 0.3; }
+  70% { opacity: 1; translate: -50% -8px; rotate: 10deg; scale: 1.05; }
 }
 @keyframes zen-tweaks-slam {
-  0%   { opacity: 0; transform: translateY(84px) rotate(-2.5deg); }
-  55%  { opacity: 1; transform: translateY(-9px) rotate(1.5deg) scale(1.04); }
-  80%  { transform: translateY(3px) scale(0.99); }
-  100% { transform: none; }
+  0% { opacity: 0; translate: -50% 84px; rotate: -2.5deg; }
+  55% { opacity: 1; translate: -50% -9px; rotate: 1.5deg; scale: 1.04; }
+  80% { translate: -50% 3px; scale: 0.99; }
 }
 @keyframes zen-tweaks-bounce {
-  0%   { opacity: 0; transform: translateY(-110px) scale(0.94, 1.25); }
-  45%  { opacity: 1; transform: translateY(12px) scale(1.03, 0.9); }
-  68%  { transform: translateY(-7px) scale(0.99, 1.04); }
-  85%  { transform: translateY(3px) scale(1.005, 0.985); }
-  100% { transform: none; }
+  0% { opacity: 0; translate: -50% -110px; scale: 0.94 1.25; }
+  45% { opacity: 1; translate: -50% 12px; scale: 1.03 0.9; }
+  68% { translate: -50% -7px; scale: 0.99 1.04; }
+  85% { translate: -50% 3px; scale: 1.005 0.985; }
 }
 @keyframes zen-tweaks-depth {
-  0%   { opacity: 0; transform: perspective(900px) translate3d(0, 50px, -900px) rotateX(40deg); }
-  60%  { opacity: 1; transform: perspective(900px) translate3d(0, -4px, 40px) rotateX(-4deg); }
-  100% { transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg); }
+  0% { opacity: 0; translate: -50% 40px; scale: 0.6; }
+  60% { opacity: 1; translate: -50% -4px; scale: 1.02; }
 }
