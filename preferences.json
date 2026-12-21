@@ -1,189 +1,517 @@
 [
-  { "type": "separator", "label": "Urlbar caret", "margin": "15px 0 15px 0" },
-  { "type": "checkbox", "property": "zen-tweaks-caret-enabled", "label": "Enable the custom caret", "defaultValue": true },
   {
-    "type": "dropdown",
-    "property": "zen-tweaks-caret-shape",
-    "label": "Shape",
-    "defaultValue": "line",
-    "options": [
-      { "label": "Line", "value": "line" },
-      { "label": "Block", "value": "block" },
-      { "label": "Underline", "value": "underline" },
-      { "label": "Outline", "value": "outline" }
-    ]
+    "type": "text",
+    "label": "URL bar",
+    "margin": "30px 0 15px 0",
+    "size": "20px"
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-tweaks-caret-enabled",
+    "label": "Enable the custom caret",
+    "defaultValue": true
   },
   {
     "type": "dropdown",
-    "property": "zen-tweaks-caret-thickness",
-    "label": "Thickness",
-    "defaultValue": "2px",
+    "property": "zen-tweaks-caret-shape",
+    "label": "Caret shape",
+    "defaultValue": "line",
     "options": [
-      { "label": "1px", "value": "1px" },
-      { "label": "2px", "value": "2px" },
-      { "label": "3px", "value": "3px" },
-      { "label": "4px", "value": "4px" },
-      { "label": "5px", "value": "5px" },
-      { "label": "6px", "value": "6px" },
-      { "label": "7px", "value": "7px" },
-      { "label": "8px", "value": "8px" }
+      {
+        "label": "Line",
+        "value": "line"
+      },
+      {
+        "label": "Block",
+        "value": "block"
+      },
+      {
+        "label": "Underline",
+        "value": "underline"
+      },
+      {
+        "label": "Outline",
+        "value": "outline"
+      }
     ]
+  },
+  {
+    "type": "string",
+    "property": "zen-tweaks-caret-thickness",
+    "label": "Caret thickness",
+    "placeholder": "e.g. 2px"
+  },
+  {
+    "type": "string",
+    "property": "zen-tweaks-caret-glide",
+    "label": "Caret glide time (0ms turns it off)",
+    "placeholder": "e.g. 120ms"
   },
   {
     "type": "dropdown",
     "property": "zen-tweaks-caret-color-source",
-    "label": "Color",
+    "label": "Caret color",
     "defaultValue": "accent",
     "options": [
-      { "label": "Zen accent color", "value": "accent" },
-      { "label": "Text color", "value": "text" },
-      { "label": "Custom (see README)", "value": "custom" }
+      {
+        "label": "Zen accent color",
+        "value": "accent"
+      },
+      {
+        "label": "Text color",
+        "value": "text"
+      },
+      {
+        "label": "Custom (use the box below)",
+        "value": "custom"
+      }
+    ]
+  },
+  {
+    "type": "string",
+    "property": "zen-tweaks-caret-custom-color",
+    "label": "Custom caret color (won’t work unless Caret color is set to Custom)",
+    "placeholder": "e.g. var(--zen-primary-color)"
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-tweaks-urlbaranim-enabled",
+    "label": "Animate the floating URL bar when it opens",
+    "defaultValue": false
+  },
+  {
+    "type": "dropdown",
+    "property": "zen-tweaks-urlbaranim-effect",
+    "label": "Opening animation style",
+    "defaultValue": "rise",
+    "options": [
+      {
+        "label": "Rise",
+        "value": "rise"
+      },
+      {
+        "label": "Magnetic lift",
+        "value": "lift"
+      },
+      {
+        "label": "Pop",
+        "value": "pop"
+      },
+      {
+        "label": "Drop",
+        "value": "drop"
+      },
+      {
+        "label": "Flash",
+        "value": "flash"
+      },
+      {
+        "label": "Soft warp",
+        "value": "warp"
+      },
+      {
+        "label": "Unfold",
+        "value": "unfold"
+      },
+      {
+        "label": "Glitch",
+        "value": "glitch"
+      },
+      {
+        "label": "Spiral",
+        "value": "spiral"
+      },
+      {
+        "label": "Slam",
+        "value": "slam"
+      },
+      {
+        "label": "Bouncy drop",
+        "value": "bounce"
+      },
+      {
+        "label": "Depth",
+        "value": "depth"
+      }
+    ]
+  },
+  {
+    "type": "string",
+    "property": "zen-tweaks-urlbaranim-time",
+    "label": "Opening animation duration (empty uses each style’s own)",
+    "placeholder": "e.g. 250ms"
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-tweaks-urlbarlift-disabled",
+    "label": "Stop the URL bar lifting on hover",
+    "defaultValue": true
+  },
+  {
+    "type": "dropdown",
+    "property": "zen-tweaks-urlbarblur-mode",
+    "label": "Blur behind the floating URL bar",
+    "defaultValue": "native",
+    "options": [
+      {
+        "label": "Zen’s default",
+        "value": "native"
+      },
+      {
+        "label": "Blur the page behind",
+        "value": "page"
+      }
+    ]
+  },
+  {
+    "type": "string",
+    "property": "zen-tweaks-urlbarblur-amount",
+    "label": "Page blur strength (won’t work unless blur is set to Blur the page behind)",
+    "placeholder": "e.g. 14px"
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-tweaks-urlbarzoom-enabled",
+    "label": "Zoom the page while the floating URL bar is open",
+    "defaultValue": false
+  },
+  {
+    "type": "string",
+    "property": "zen-tweaks-urlbarzoom-amount",
+    "label": "Page zoom amount (won’t work unless zoom is on)",
+    "placeholder": "e.g. 1.075"
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-tweaks-urlbarrows-enabled",
+    "label": "Use a soft highlight for mouse and keyboard selection",
+    "defaultValue": false
+  },
+  {
+    "type": "string",
+    "property": "zen-tweaks-urlbarrows-color",
+    "label": "Suggestion highlight color, shown as a light tint",
+    "placeholder": "e.g. var(--toolbar-color)"
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-tweaks-urlbardomain-enabled",
+    "label": "Show only the main domain when the URL bar is not focused",
+    "defaultValue": false
+  },
+  {
+    "type": "dropdown",
+    "property": "zen-tweaks-urlbaralign-mode",
+    "label": "Address alignment when not focused",
+    "defaultValue": "native",
+    "options": [
+      {
+        "label": "Zen’s default",
+        "value": "native"
+      },
+      {
+        "label": "Left",
+        "value": "left"
+      },
+      {
+        "label": "Center",
+        "value": "center"
+      }
     ]
   },
   {
     "type": "dropdown",
-    "property": "zen-tweaks-caret-glide",
-    "label": "Glide speed between characters",
-    "defaultValue": "120ms",
+    "property": "zen-tweaks-urlbartext-mode",
+    "label": "Address bar text",
+    "defaultValue": "native",
     "options": [
-      { "label": "Off", "value": "0ms" },
-      { "label": "Fast", "value": "80ms" },
-      { "label": "Normal", "value": "120ms" },
-      { "label": "Slow", "value": "200ms" },
-      { "label": "Floaty", "value": "320ms" }
+      {
+        "label": "Zen’s default",
+        "value": "native"
+      },
+      {
+        "label": "Minimal: Search",
+        "value": "minimal"
+      },
+      {
+        "label": "Friendly: Where to?",
+        "value": "friendly"
+      },
+      {
+        "label": "Curious: What are you looking for?",
+        "value": "curious"
+      },
+      {
+        "label": "Playful: Down which rabbit hole today?",
+        "value": "playful"
+      },
+      {
+        "label": "Blank",
+        "value": "blank"
+      },
+      {
+        "label": "Custom",
+        "value": "custom"
+      }
     ]
   },
-
-  { "type": "separator", "label": "Ctrl+Tab switcher", "margin": "15px 0 15px 0" },
-  { "type": "checkbox", "property": "zen-tweaks-ctrltab-enabled", "label": "Replace the native Ctrl+Tab with a custom switcher", "defaultValue": false },
+  {
+    "type": "string",
+    "property": "zen-tweaks-urlbartext-custom",
+    "label": "Custom text (won't work unless Address bar text is set to Custom)",
+    "placeholder": "e.g. Where to?"
+  },
+  {
+    "type": "text",
+    "label": "Tabs",
+    "margin": "30px 0 15px 0",
+    "size": "20px"
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-tweaks-ctrltab-enabled",
+    "label": "Replace the native Ctrl+Tab with a custom switcher",
+    "defaultValue": false
+  },
   {
     "type": "dropdown",
     "property": "zen-tweaks-ctrltab-style",
-    "label": "Style",
+    "label": "Ctrl+Tab style",
     "defaultValue": "list",
     "options": [
-      { "label": "List with preview (Up/Down)", "value": "list" },
-      { "label": "Cards (Left/Right)", "value": "cards" }
+      {
+        "label": "List with preview (Up/Down)",
+        "value": "list"
+      },
+      {
+        "label": "Cards (Left/Right)",
+        "value": "cards"
+      }
     ]
   },
   {
     "type": "dropdown",
     "property": "zen-tweaks-ctrltab-animation",
-    "label": "Animations",
+    "label": "Ctrl+Tab animations",
     "defaultValue": "full",
     "options": [
-      { "label": "Full", "value": "full" },
-      { "label": "Reduced", "value": "reduced" },
-      { "label": "Off", "value": "off" }
+      {
+        "label": "Full",
+        "value": "full"
+      },
+      {
+        "label": "Reduced",
+        "value": "reduced"
+      },
+      {
+        "label": "Off",
+        "value": "off"
+      }
     ]
   },
   {
     "type": "dropdown",
     "property": "zen-tweaks-ctrltab-sort",
-    "label": "Tab order",
+    "label": "Ctrl+Tab tab order",
     "defaultValue": "recent",
     "options": [
-      { "label": "Recently used first", "value": "recent" },
-      { "label": "Tab strip order", "value": "order" }
+      {
+        "label": "Recently used first",
+        "value": "recent"
+      },
+      {
+        "label": "Tab strip order",
+        "value": "order"
+      }
     ]
   },
-
-  { "type": "separator", "label": "Settings button", "margin": "15px 0 15px 0" },
-  { "type": "checkbox", "property": "zen-tweaks-settings-enabled", "label": "Open the full settings page instead of the mini panel", "defaultValue": false },
-
-  { "type": "separator", "label": "Window buttons", "margin": "15px 0 15px 0" },
-  { "type": "checkbox", "property": "zen-tweaks-winbtns-enabled", "label": "Restyle the minimize, maximize and close buttons", "defaultValue": false },
+  {
+    "type": "dropdown",
+    "property": "zen-tweaks-splitborder-color",
+    "label": "Split view focused border color",
+    "defaultValue": "default",
+    "options": [
+      {
+        "label": "Zen’s default",
+        "value": "default"
+      },
+      {
+        "label": "Accent",
+        "value": "accent"
+      },
+      {
+        "label": "Text",
+        "value": "text"
+      },
+      {
+        "label": "Custom (use the box below)",
+        "value": "custom"
+      }
+    ]
+  },
+  {
+    "type": "string",
+    "property": "zen-tweaks-splitborder-custom-color",
+    "label": "Custom border color (won’t work unless border color is set to Custom)",
+    "placeholder": "e.g. var(--toolbar-color)"
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-tweaks-newtab-enabled",
+    "label": "Animate the new tab button on hover",
+    "defaultValue": false
+  },
+  {
+    "type": "string",
+    "property": "zen-tweaks-newtab-text",
+    "label": "New tab button hover text",
+    "defaultValue": "Where to?",
+    "placeholder": "Where to?"
+  },
+  {
+    "type": "string",
+    "property": "zen-tweaks-newtab-urlbar-text",
+    "label": "Hover text when the new tab button is inside the URL bar",
+    "defaultValue": "okay, spill",
+    "placeholder": "okay, spill"
+  },
+  {
+    "type": "text",
+    "label": "Window and toolbar",
+    "margin": "30px 0 15px 0",
+    "size": "20px"
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-tweaks-winbtns-enabled",
+    "label": "Restyle the minimize, maximize and close buttons",
+    "defaultValue": false
+  },
   {
     "type": "dropdown",
     "property": "zen-tweaks-winbtns-style",
-    "label": "Design",
+    "label": "Window button design",
     "defaultValue": "pill",
     "options": [
-      { "label": "Pill (grows on hover)", "value": "pill" },
-      { "label": "macOS (round, close first)", "value": "macos" }
+      {
+        "label": "Pill (grows on hover)",
+        "value": "pill"
+      },
+      {
+        "label": "macOS (round, close first)",
+        "value": "macos"
+      }
     ]
   },
-
-  { "type": "separator", "label": "New tab button", "margin": "15px 0 15px 0" },
-  { "type": "checkbox", "property": "zen-tweaks-newtab-enabled", "label": "Animate the new tab button on hover", "defaultValue": false },
-  { "type": "string", "property": "zen-tweaks-newtab-text", "label": "Hover text", "defaultValue": "Where to?", "placeholder": "Where to?" },
-  { "type": "string", "property": "zen-tweaks-newtab-urlbar-text", "label": "Hover text when the button is inside the urlbar", "defaultValue": "okay, spill", "placeholder": "okay, spill" },
-
-  { "type": "separator", "label": "Library media preview", "margin": "15px 0 15px 0" },
-  { "type": "checkbox", "property": "zen-tweaks-librarypreview-colors", "label": "Recolor the preview with Zen’s color variables", "defaultValue": false },
-  { "type": "checkbox", "property": "zen-tweaks-librarypreview-blur", "label": "Blur the background behind the preview", "defaultValue": false },
-
-  { "type": "separator", "label": "Clear downloads", "margin": "15px 0 15px 0" },
-  { "type": "checkbox", "property": "zen-tweaks-cleardownloads-enabled", "label": "Add a “Clean up” button to the Library’s Downloads filter panel", "defaultValue": true },
+  {
+    "type": "dropdown",
+    "property": "zen-tweaks-menuicon-mode",
+    "label": "Menu button icon",
+    "defaultValue": "native",
+    "options": [
+      {
+        "label": "Native (Zen’s default menu icon)",
+        "value": "native"
+      },
+      {
+        "label": "Zen icon (three circles)",
+        "value": "zen"
+      },
+      {
+        "label": "Custom (use the URL below)",
+        "value": "custom"
+      }
+    ]
+  },
+  {
+    "type": "string",
+    "property": "zen-tweaks-menuicon-url",
+    "label": "Custom icon URL (won’t work unless Menu button icon is set to Custom)",
+    "defaultValue": "",
+    "placeholder": "https://… or C:\\Icons\\menu.png"
+  },
+  {
+    "type": "dropdown",
+    "property": "zen-tweaks-menuicon-color",
+    "label": "Zen icon color (won’t work unless Menu button icon is set to Zen icon)",
+    "defaultValue": "accent",
+    "options": [
+      {
+        "label": "Zen accent color",
+        "value": "accent"
+      },
+      {
+        "label": "Text color",
+        "value": "text"
+      },
+      {
+        "label": "Custom (use the box below)",
+        "value": "custom"
+      }
+    ]
+  },
+  {
+    "type": "string",
+    "property": "zen-tweaks-menuicon-custom-color",
+    "label": "Custom icon color (won’t work unless Zen icon color is set to Custom)",
+    "placeholder": "e.g. var(--toolbar-color)"
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-tweaks-settings-enabled",
+    "label": "Open the full settings page instead of the mini panel",
+    "defaultValue": false
+  },
+  {
+    "type": "text",
+    "label": "Sidebar and Library",
+    "margin": "30px 0 15px 0",
+    "size": "20px"
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-tweaks-historyanim-enabled",
+    "label": "Play the Library’s History animation when hovering the sidebar History button",
+    "defaultValue": true
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-tweaks-librarypreview-colors",
+    "label": "Recolor the preview with Zen’s color variables",
+    "defaultValue": false
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-tweaks-librarypreview-blur",
+    "label": "Blur the background behind the preview",
+    "defaultValue": false
+  },
+  {
+    "type": "string",
+    "property": "zen-tweaks-librarypreview-blur-amount",
+    "label": "Library preview blur strength",
+    "placeholder": "e.g. 12px"
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-tweaks-cleardownloads-enabled",
+    "label": "Add a “Clean up” button to the Library’s Downloads filter panel",
+    "defaultValue": true
+  },
   {
     "type": "dropdown",
     "property": "zen-tweaks-cleardownloads-mode",
     "label": "What the button removes (active downloads are never touched)",
     "defaultValue": "finished",
     "options": [
-      { "label": "All finished, failed and canceled downloads", "value": "finished" },
-      { "label": "Only downloads whose file is missing", "value": "missing" }
+      {
+        "label": "All finished, failed and canceled downloads",
+        "value": "finished"
+      },
+      {
+        "label": "Only downloads whose file is missing",
+        "value": "missing"
+      }
     ]
-  },
-  { "type": "separator", "label": "Menu button icon", "margin": "15px 0 15px 0" },
-{
-  "type": "dropdown",
-  "property": "zen-tweaks-menuicon-mode",
-  "label": "Icon",
-  "defaultValue": "native",
-  "options": [
-    { "label": "Native (Zen’s default menu icon)", "value": "native" },
-    { "label": "Zen icon (three circles)", "value": "zen" },
-    { "label": "Custom (use the URL below)", "value": "custom" }
-  ]
-},
-{
-  "type": "string",
-  "property": "zen-tweaks-menuicon-url",
-  "label": "Custom icon URL (won’t work unless Icon is set to Custom)",
-  "defaultValue": "",
-  "placeholder": "https://… or C:\\Icons\\menu.png"
-},
-{
-  "type": "dropdown",
-  "property": "zen-tweaks-menuicon-color",
-  "label": "Zen icon color (won’t work unless Icon is set to Zen icon)",
-  "defaultValue": "accent",
-  "options": [
-    { "label": "Zen accent color", "value": "accent" },
-    { "label": "Text color", "value": "text" }
-  ]
-},
-  { "type": "separator", "label": "History button animation", "margin": "15px 0 15px 0" },
-{ "type": "checkbox", "property": "zen-tweaks-historyanim-enabled", "label": "Play the Library’s History animation when hovering the sidebar History button", "defaultValue": true },
-
-  {"type": "separator", "label": "URL bar opening animation", "margin": "15px 0 15px 0"},
-  {"type": "checkbox", "property": "zen-tweaks-urlbaranim-enabled", "label": "Animate the floating URL bar when it opens", "defaultValue": false},
-  {"type": "dropdown", "property": "zen-tweaks-urlbaranim-effect", "label": "Animation", "defaultValue": "rise", "options": [{"label": "Rise", "value": "rise"}, {"label": "Magnetic lift", "value": "lift"}, {"label": "Pop", "value": "pop"}, {"label": "Drop", "value": "drop"}, {"label": "Flash", "value": "flash"}, {"label": "Soft warp", "value": "warp"}, {"label": "Unfold", "value": "unfold"}, {"label": "Glitch", "value": "glitch"}, {"label": "Spiral", "value": "spiral"}, {"label": "Slam", "value": "slam"}, {"label": "Bouncy drop", "value": "bounce"}, {"label": "Depth", "value": "depth"}]},
-  {"type": "checkbox", "property": "zen-tweaks-urlbarlift-disabled", "label": "Stop the URL bar lifting on hover", "defaultValue": true},
-  {"type": "separator", "label": "URL bar background blur", "margin": "15px 0 15px 0"},
-  {"type": "dropdown", "property": "zen-tweaks-urlbarblur-mode", "label": "Blur behind the floating URL bar", "defaultValue": "native", "options": [{"label": "Zen’s default", "value": "native"}, {"label": "Blur the page behind", "value": "page"}, {"label": "No blur", "value": "none"}]},
-  {"type": "checkbox", "property": "zen-tweaks-urlbarzoom-enabled", "label": "Zoom the page while the floating URL bar is open", "defaultValue": false},
-  {"type": "separator", "label": "URL bar suggestions", "margin": "15px 0 15px 0"},
-  {"type": "checkbox", "property": "zen-tweaks-urlbarrows-enabled", "label": "Use a soft highlight for mouse and keyboard selection", "defaultValue": false},
-  {"type": "separator", "label": "URL bar address", "margin": "15px 0 15px 0"},
-  {"type": "checkbox", "property": "zen-tweaks-urlbardomain-enabled", "label": "Show only the main domain when the URL bar is not focused", "defaultValue": false},
-  {"type": "dropdown", "property": "zen-tweaks-urlbaralign-mode", "label": "Address alignment when not focused", "defaultValue": "native", "options": [{"label": "Zen’s default", "value": "native"}, {"label": "Left", "value": "left"}, {"label": "Center", "value": "center"}]},
-{"type": "separator", "label": "URL bar text", "margin": "15px 0 15px 0"},
-{"type": "dropdown", "property": "zen-tweaks-urlbartext-mode", "label": "Address bar text", "defaultValue": "native", "options": [
-  {"label": "Zen’s default", "value": "native"},
-  {"label": "Minimal: Search", "value": "minimal"},
-  {"label": "Friendly: Where to?", "value": "friendly"},
-  {"label": "Curious: What are you looking for?", "value": "curious"},
-  {"label": "Playful: Down which rabbit hole today?", "value": "playful"},
-  {"label": "Blank", "value": "blank"},
-  {"label": "Custom", "value": "custom"}
-]},
-{"type": "string", "property": "zen-tweaks-urlbartext-custom", "label": "Custom text (won't work unless Address bar text is set to Custom)", "placeholder": "e.g. Where to?"},
-  {"type": "separator", "label": "Split view", "margin": "15px 0 15px 0"},
-{"type": "dropdown", "property": "zen-tweaks-splitborder-color", "label": "Focused tab border color", "defaultValue": "default", "options": [
-  {"label": "Zen’s default", "value": "default"},
-  {"label": "Accent", "value": "accent"},
-  {"label": "Text", "value": "text"}
-]}
+  }
 ]
