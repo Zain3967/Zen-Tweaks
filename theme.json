@@ -4,33 +4,33 @@
   "description": "A growing collection of small, switchable tweaks for Zen Browser.",
   "homepage": "https://github.com/Zain3967/Zen-Tweaks",
   "author": "Zain3967",
-  "version": "1.1.0",
+  "version": "1.3.0",
   "createdAt": "2026-12-19",
-  "updatedAt": "2026-12-19T00:00:00Z",
+  "updatedAt": "2026-12-21T00:00:00Z",
   "style": {
     "chrome": "chrome.css"
   },
   "scripts": {
-    "zen-tweaks-caret.uc.js": {
+    "scripts/zen-tweaks-core.uc.js": {
       "include": ["chrome://browser/content/browser.xhtml"]
     },
-    "zen-tweaks-ctrltab.uc.js": {
+    "scripts/zen-tweaks-caret.uc.js": {
+      "include": ["chrome://browser/content/browser.xhtml"]
+    },
+    "scripts/zen-tweaks-ctrltab.uc.js": {
       "include": ["chrome://browser/content/browser.xhtml"]
     },
     "scripts/zen-tweaks-settings.uc.js": {
-      "include": ["chrome://browser/content/browser.xhtml"] 
+      "include": ["chrome://browser/content/browser.xhtml"]
     },
-    "zen-tweaks-newtab.uc.js": { 
-      "include": ["chrome://browser/content/browser.xhtml"] 
+    "scripts/zen-tweaks-newtab.uc.js": {
+      "include": ["chrome://browser/content/browser.xhtml"]
     },
-    "zen-tweaks-core.uc.js": { 
-      "include": ["chrome://browser/content/browser.xhtml"] 
+    "scripts/zen-tweaks-menuicon.uc.js": {
+      "include": ["chrome://browser/content/browser.xhtml"]
     },
-    "zen-tweaks-cleardownloads.uc.js": {
-      "include": ["chrome://browser/content/browser.xhtml"] 
-    },
-    "zen-tweaks-menuicon.uc.js": {
-      "include": ["chrome://browser/content/browser.xhtml"] 
+    "scripts/zen-tweaks-cleardownloads.uc.js": {
+      "include": ["chrome://browser/content/browser.xhtml"]
     }
   },
   "preferences": "preferences.json",
