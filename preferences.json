@@ -168,5 +168,16 @@
   {"type": "checkbox", "property": "zen-tweaks-urlbarrows-enabled", "label": "Use a soft highlight for mouse and keyboard selection", "defaultValue": false},
   {"type": "separator", "label": "URL bar address", "margin": "15px 0 15px 0"},
   {"type": "checkbox", "property": "zen-tweaks-urlbardomain-enabled", "label": "Show only the main domain when the URL bar is not focused", "defaultValue": false},
-  {"type": "dropdown", "property": "zen-tweaks-urlbaralign-mode", "label": "Address alignment when not focused", "defaultValue": "native", "options": [{"label": "Zen’s default", "value": "native"}, {"label": "Left", "value": "left"}, {"label": "Center", "value": "center"}]}
+  {"type": "dropdown", "property": "zen-tweaks-urlbaralign-mode", "label": "Address alignment when not focused", "defaultValue": "native", "options": [{"label": "Zen’s default", "value": "native"}, {"label": "Left", "value": "left"}, {"label": "Center", "value": "center"}]},
+{"type": "separator", "label": "URL bar text", "margin": "15px 0 15px 0"},
+{"type": "dropdown", "property": "zen-tweaks-urlbartext-mode", "label": "Address bar text", "defaultValue": "native", "options": [
+  {"label": "Zen’s default", "value": "native"},
+  {"label": "Minimal: Search", "value": "minimal"},
+  {"label": "Friendly: Where to?", "value": "friendly"},
+  {"label": "Curious: What are you looking for?", "value": "curious"},
+  {"label": "Playful: Down which rabbit hole today?", "value": "playful"},
+  {"label": "Blank", "value": "blank"},
+  {"label": "Custom", "value": "custom"}
+]},
+{"type": "string", "property": "zen-tweaks-urlbartext-custom", "label": "Custom text (won't work unless Address bar text is set to Custom)", "placeholder": "e.g. Where to?"}
 ]
