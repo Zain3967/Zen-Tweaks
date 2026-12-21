@@ -179,5 +179,11 @@
   {"label": "Blank", "value": "blank"},
   {"label": "Custom", "value": "custom"}
 ]},
-{"type": "string", "property": "zen-tweaks-urlbartext-custom", "label": "Custom text (won't work unless Address bar text is set to Custom)", "placeholder": "e.g. Where to?"}
+{"type": "string", "property": "zen-tweaks-urlbartext-custom", "label": "Custom text (won't work unless Address bar text is set to Custom)", "placeholder": "e.g. Where to?"},
+  {"type": "separator", "label": "Split view", "margin": "15px 0 15px 0"},
+{"type": "dropdown", "property": "zen-tweaks-splitborder-color", "label": "Focused tab border color", "defaultValue": "default", "options": [
+  {"label": "Zen’s default", "value": "default"},
+  {"label": "Accent", "value": "accent"},
+  {"label": "Text", "value": "text"}
+]}
 ]
