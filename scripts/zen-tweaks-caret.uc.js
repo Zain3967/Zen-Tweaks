@@ -47,7 +47,7 @@
         if (!el || el.localName !== "input" || !TYPES.has(el.type)) return false;
         const cs = getComputedStyle(el);
         if (cs.direction === "rtl") return false;
-        if (cs.textAlign !== "start" && cs.textAlign !== "left") return false;
+        if (!["start", "left", "center"].includes(cs.textAlign)) return false;
         return true;
     }
 
@@ -182,7 +182,12 @@
         const lh = Math.round(parseFloat(fieldCS.fontSize) * 1.3);
 
         const a = anchor.getBoundingClientRect();
-        const viewX = rect.left + padL + before - field.scrollLeft;
+        let center = 0;
+        if (fieldCS.textAlign === "center") {
+            const total = ctx.measureText(value).width + ls * value.length;
+            center = Math.max(0, (rect.width - padL - padR - total) / 2);
+        }
+        const viewX = rect.left + padL + center + before - field.scrollLeft;
         const x = Math.round(viewX - a.left);
         const y = Math.round(rect.top + (rect.height - lh) / 2 - a.top);
 
