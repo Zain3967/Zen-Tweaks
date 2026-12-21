@@ -5,12 +5,24 @@
 
 /* Blur only the page, or nothing */
 :root:has([zen-tweaks-urlbarblur-mode="page"], [zen-tweaks-urlbarblur-mode="none"]) {
-  & #tabbrowser-tabpanels .browserStack { filter: none !important; transition: filter 0.25s ease; }
+  & #browser#browser .browserStack { filter: none !important; }
   & #urlbar#urlbar[open] > .urlbar-background {
     backdrop-filter: none !important;
     background-color: var(--zen-colors-primary, Canvas) !important;
   }
 }
-:root:has([zen-tweaks-urlbarblur-mode="page"]):has(#urlbar[open][zen-floating-urlbar="true"]) #tabbrowser-tabpanels .browserStack {
+:root:has([zen-tweaks-urlbarblur-mode="page"]):has(#urlbar[open][zen-floating-urlbar="true"]) #browser#browser .browserStack {
   filter: blur(var(--zen-tweaks-urlbarblur-amount)) !important;
+}
+
+/* Page zoom while the urlbar is open */
+#browser#browser .browserStack { transition: filter 0.25s ease, scale 0.25s ease; }
+:root:not([zen-tweaks-urlbarzoom-enabled="true"]) #browser#browser .browserStack {
+  scale: none !important;
+}
+:root[zen-tweaks-urlbarzoom-enabled="true"]:has(#urlbar[open][zen-floating-urlbar="true"]) #browser#browser .browserStack {
+  scale: 1.075 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #browser#browser .browserStack { transition: none; }
 }
