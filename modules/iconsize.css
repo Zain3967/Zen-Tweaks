@@ -1,0 +1,43 @@
+/* Zen Tweaks - icon sizes
+   Adapted from Icon Tweaker (MIT): https://github.com/allecsc/Icon-Tweaker
+   A rule applies only when the tweak is on and that box has a valid value. */
+
+:root[zen-tweaks-iconsize-enabled="true"] {
+  /* Essentials */
+  &[zen-tweaks-iconsize-essentials-set] .tabbrowser-tab[zen-essential="true"] {
+    & :is(.tab-icon-pending, .tab-icon-image, .tab-sharing-icon-overlay, .tab-icon-overlay) {
+      width: var(--zen-tweaks-iconsize-essentials) !important;
+      height: var(--zen-tweaks-iconsize-essentials) !important;
+    }
+    & .tab-throbber {
+      transform: scale(var(--zen-tweaks-iconsize-essentials-scale)) !important;
+    }
+  }
+
+  /* Pinned tabs */
+  &[zen-tweaks-iconsize-pinned-set] .tabbrowser-tab[pinned]:not([zen-essential="true"]) {
+    & :is(.tab-icon-pending, .tab-icon-image, .tab-sharing-icon-overlay, .tab-icon-overlay) {
+      width: var(--zen-tweaks-iconsize-pinned) !important;
+      height: var(--zen-tweaks-iconsize-pinned) !important;
+    }
+    & .tab-throbber {
+      transform: scale(var(--zen-tweaks-iconsize-pinned-scale)) !important;
+    }
+  }
+
+  /* Normal tabs */
+  &[zen-tweaks-iconsize-normal-set] .tabbrowser-tab:not([pinned], [zen-essential="true"]) {
+    & :is(.tab-icon-pending, .tab-icon-image, .tab-sharing-icon-overlay, .tab-icon-overlay) {
+      width: var(--zen-tweaks-iconsize-normal) !important;
+      height: var(--zen-tweaks-iconsize-normal) !important;
+    }
+    & .tab-throbber {
+      transform: scale(var(--zen-tweaks-iconsize-normal-scale)) !important;
+    }
+  }
+
+  /* Workspace icons */
+  &[zen-tweaks-iconsize-workspace-set] #zen-workspaces-button {
+    font-size: var(--zen-tweaks-iconsize-workspace) !important;
+  }
+}
