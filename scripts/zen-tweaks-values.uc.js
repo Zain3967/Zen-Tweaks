@@ -20,6 +20,7 @@
     "foldericon-color": ["color", ""],
     "folderbg-color": ["color", ""],
     "folderbg-radius": ["width", "px"],
+    "folderstrip-color": ["color", ""],
   };
   const root = document.documentElement;
 
