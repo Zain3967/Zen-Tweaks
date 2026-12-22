@@ -35,12 +35,26 @@
       else root.style.removeProperty("--" + id);
     }
   };
+  // Sine writes typed settings to :root even when empty, which blocks the CSS defaults
+  const stripSine = () => {
+    for (const sheet of document.adoptedStyleSheets)
+      for (const rule of sheet.cssRules)
+        for (const name of Object.keys(VALUES))
+          rule.style?.removeProperty("--zen-tweaks-" + name);
+  };
+  // Sine re-adds its theme elements whenever it rebuilds those variables
+  const sineWatch = new MutationObserver(stripSine);
+  sineWatch.observe(document.body, { childList: true });
+  stripSine();
 
   const names = Object.keys(VALUES).map(n => "zen-tweaks-" + n);
   names.forEach(n => Services.prefs.addObserver(n, apply));
   apply();
 
-  const dispose = () => names.forEach(n => Services.prefs.removeObserver(n, apply));
+  const dispose = () => {
+    sineWatch.disconnect();
+    names.forEach(n => Services.prefs.removeObserver(n, apply));
+  };
   window.addEventListener("unload", dispose, { once: true });
   window.__zenTweaksValues = { dispose };
 })();
