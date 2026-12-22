@@ -561,13 +561,13 @@
   "type": "dropdown",
   "defaultValue": "bounce",
   "options": [
-    { "label": "Smooth bounce", "value": "bounce" },
-    { "label": "Rise", "value": "rise" },
-    { "label": "Side glide", "value": "glide" },
-    { "label": "Zoom settle", "value": "settle" },
-    { "label": "Focus pull", "value": "focus" },
-    { "label": "Swing", "value": "swing" }
-  ]
+  { "label": "Smooth bounce", "value": "bounce" },
+  { "label": "Rise", "value": "rise" },
+  { "label": "Side glide", "value": "glide" },
+  { "label": "Zoom settle", "value": "settle" },
+  { "label": "Drop in", "value": "drop" },
+  { "label": "Quick fade", "value": "fade" }
+]
 },
 {
   "property": "zen-tweaks-tabswitch-time",
