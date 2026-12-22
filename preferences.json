@@ -513,5 +513,40 @@
         "value": "missing"
       }
     ]
-  }
+  },
+  { "type": "text", "label": "Icon sizes", "margin": "30px 0 15px 0", "size": "20px" },
+{
+  "property": "zen-tweaks-iconsize-enabled",
+  "label": "Enable custom icon sizes",
+  "type": "checkbox",
+  "defaultValue": true
+},
+{
+  "property": "zen-tweaks-iconsize-essentials-size",
+  "label": "Essentials tab icon size",
+  "type": "string",
+  "defaultValue": "",
+  "placeholder": "Default: 16px"
+},
+{
+  "property": "zen-tweaks-iconsize-pinned-size",
+  "label": "Pinned tab icon size",
+  "type": "string",
+  "defaultValue": "",
+  "placeholder": "Default: 16px"
+},
+{
+  "property": "zen-tweaks-iconsize-normal-size",
+  "label": "Normal tab icon size",
+  "type": "string",
+  "defaultValue": "",
+  "placeholder": "Default: 16px"
+},
+{
+  "property": "zen-tweaks-iconsize-workspace-size",
+  "label": "Workspace icon size",
+  "type": "string",
+  "defaultValue": "",
+  "placeholder": "Default: 10px"
+}
 ]
