@@ -548,5 +548,32 @@
   "type": "string",
   "defaultValue": "",
   "placeholder": "Default: 10px"
+},
+  {
+  "property": "zen-tweaks-tabswitch-enabled",
+  "label": "Enable tab switching animations",
+  "type": "checkbox",
+  "defaultValue": true
+},
+{
+  "property": "zen-tweaks-tabswitch-style",
+  "label": "Tab switching animation",
+  "type": "dropdown",
+  "defaultValue": "bounce",
+  "options": [
+    { "label": "Smooth bounce", "value": "bounce" },
+    { "label": "Rise", "value": "rise" },
+    { "label": "Side glide", "value": "glide" },
+    { "label": "Zoom settle", "value": "settle" },
+    { "label": "Focus pull", "value": "focus" },
+    { "label": "Swing", "value": "swing" }
+  ]
+},
+{
+  "property": "zen-tweaks-tabswitch-time",
+  "label": "Tab switching animation duration",
+  "type": "string",
+  "defaultValue": "",
+  "placeholder": "Milliseconds (empty: animation's own timing)"
 }
 ]
