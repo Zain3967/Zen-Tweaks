@@ -1,0 +1,71 @@
+/* Zen Tweaks - tab switching animations
+   The animation restarts whenever a page gets .deck-selected. */
+
+:root {
+  --zen-tweaks-tabswitch-name: zen-tweaks-tabswitch-bounce;
+  --zen-tweaks-tabswitch-default-time: 420ms;
+  --zen-tweaks-tabswitch-ease: cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+:root:has([zen-tweaks-tabswitch-style="rise"]) {
+  --zen-tweaks-tabswitch-name: zen-tweaks-tabswitch-rise;
+  --zen-tweaks-tabswitch-default-time: 320ms;
+  --zen-tweaks-tabswitch-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+:root:has([zen-tweaks-tabswitch-style="glide"]) {
+  --zen-tweaks-tabswitch-name: zen-tweaks-tabswitch-glide;
+  --zen-tweaks-tabswitch-default-time: 340ms;
+  --zen-tweaks-tabswitch-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+:root:has([zen-tweaks-tabswitch-style="settle"]) {
+  --zen-tweaks-tabswitch-name: zen-tweaks-tabswitch-settle;
+  --zen-tweaks-tabswitch-default-time: 360ms;
+  --zen-tweaks-tabswitch-ease: cubic-bezier(0.25, 1, 0.5, 1);
+}
+:root:has([zen-tweaks-tabswitch-style="focus"]) {
+  --zen-tweaks-tabswitch-name: zen-tweaks-tabswitch-focus;
+  --zen-tweaks-tabswitch-default-time: 300ms;
+  --zen-tweaks-tabswitch-ease: ease-out;
+}
+:root:has([zen-tweaks-tabswitch-style="swing"]) {
+  --zen-tweaks-tabswitch-name: zen-tweaks-tabswitch-swing;
+  --zen-tweaks-tabswitch-default-time: 460ms;
+  --zen-tweaks-tabswitch-ease: cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[zen-tweaks-tabswitch-enabled="true"]
+    #tabbrowser-tabpanels:not([zen-split-view="true"])
+    .browserSidebarContainer.deck-selected:not(.zen-glance-background) {
+    animation: var(--zen-tweaks-tabswitch-name)
+      var(--zen-tweaks-tabswitch-time, var(--zen-tweaks-tabswitch-default-time))
+      var(--zen-tweaks-tabswitch-ease) backwards !important;
+  }
+}
+
+/* Individual properties, so other mods' transforms are not overwritten */
+@keyframes zen-tweaks-tabswitch-bounce {
+  from { opacity: 0; scale: 0.94; translate: 0 14px; }
+  40% { opacity: 1; }
+  to { opacity: 1; scale: 1; translate: 0 0; }
+}
+@keyframes zen-tweaks-tabswitch-rise {
+  from { opacity: 0; translate: 0 32px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes zen-tweaks-tabswitch-glide {
+  from { opacity: 0; translate: 48px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes zen-tweaks-tabswitch-settle {
+  from { opacity: 0; scale: 1.05; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes zen-tweaks-tabswitch-focus {
+  from { opacity: 0.3; filter: blur(12px); }
+  to { opacity: 1; filter: blur(0); }
+}
+@keyframes zen-tweaks-tabswitch-swing {
+  from { opacity: 0; rotate: -1.5deg; scale: 0.95; translate: -24px 10px; }
+  to { opacity: 1; rotate: 0deg; scale: 1; translate: 0 0; }
+}
