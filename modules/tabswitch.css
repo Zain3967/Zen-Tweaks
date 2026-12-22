@@ -22,7 +22,7 @@
     .browserSidebarContainer.deck-selected:not(.zen-glance-background) {
     animation: var(--zen-tweaks-tabswitch-name)
       var(--zen-tweaks-tabswitch-time, var(--zen-tweaks-tabswitch-default-time))
-      cubic-bezier(0.22, 1, 0.36, 1) backwards !important;
+      var(--zen-tweaks-tabswitch-ease, cubic-bezier(0.22, 1, 0.36, 1)) backwards !important;
   }
 }
 
