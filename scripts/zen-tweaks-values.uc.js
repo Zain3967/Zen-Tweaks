@@ -17,6 +17,9 @@
     "splitborder-custom-color": ["color", ""],
     "menuicon-custom-color": ["color", ""],
     "librarypreview-blur-amount": ["width", "px"],
+    "foldericon-color": ["color", ""],
+    "folderbg-color": ["color", ""],
+    "folderbg-radius": ["width", "px"],
   };
   const root = document.documentElement;
 
