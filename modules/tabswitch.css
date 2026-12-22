@@ -4,7 +4,8 @@
 }
 :root:has([zen-tweaks-tabswitch-style="bounce"]) {
   --zen-tweaks-tabswitch-name: zen-tweaks-tabswitch-bounce;
-  --zen-tweaks-tabswitch-default-time: 320ms;
+  --zen-tweaks-tabswitch-default-time: 460ms;
+  --zen-tweaks-tabswitch-ease: cubic-bezier(0.34, 1.38, 0.64, 1);
 }
 :root:has([zen-tweaks-tabswitch-style="rise"]) { --zen-tweaks-tabswitch-name: zen-tweaks-tabswitch-rise; }
 :root:has([zen-tweaks-tabswitch-style="glide"]) { --zen-tweaks-tabswitch-name: zen-tweaks-tabswitch-glide; }
@@ -26,10 +27,7 @@
 }
 
 @keyframes zen-tweaks-tabswitch-bounce {
-  0% { scale: 0.95; }
-  55% { scale: 1.015; }
-  80% { scale: 0.995; }
-  100% { scale: 1; }
+  from { scale: 0.95; }
 }
 @keyframes zen-tweaks-tabswitch-rise { from { translate: 0 40px; opacity: 0.4; } }
 @keyframes zen-tweaks-tabswitch-glide { from { translate: 60px 0; opacity: 0.4; } }
