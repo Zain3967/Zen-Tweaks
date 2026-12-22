@@ -611,5 +611,5 @@
     "property": "zen-tweaks-folderbg-radius",
     "label": "Folder background corner radius",
     "placeholder": "Default: 12px"
-  },
+  }
 ]
