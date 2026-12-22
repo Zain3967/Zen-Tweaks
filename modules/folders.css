@@ -1,0 +1,81 @@
+/* Zen Tweaks - folders
+   Selectors checked against Zen's source; may need updating after Zen changes. */
+
+/* 1. Hide the workspace header */
+:root[zen-tweaks-spaceheader-hidden="true"] #navigator-toolbox .zen-current-workspace-indicator {
+  display: none !important;
+}
+
+/* 2. Solid folder icon */
+:root[zen-tweaks-foldericon-enabled="true"] zen-folder .tab-group-folder-icon svg {
+  --zen-tweaks-foldericon-fill: var(--zen-tweaks-foldericon-color, var(--toolbar-color, currentColor));
+  --zen-tweaks-foldericon-mark: color-mix(in srgb, Canvas 75%, var(--zen-primary-color, currentColor));
+  --zen-tweaks-foldericon-time: 0.35s;
+  --zen-tweaks-foldericon-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  & :is(.back, .front, .icon, .dots) {
+    transition:
+      transform var(--zen-tweaks-foldericon-time) var(--zen-tweaks-foldericon-ease),
+      fill var(--zen-tweaks-foldericon-time) ease,
+      opacity 0.2s ease !important;
+  }
+
+  /* Drop Zen's outline and gradient layers */
+  & :is(path.back, rect.front):nth-of-type(2) {
+    display: none;
+  }
+
+  /* Back: body with a tab at the top left */
+  & path.back {
+    d: path("M6 6.5H11.2C11.8 6.5 12.3 6.7 12.8 7.1L13.6 7.7C14 8.05 14.5 8.2 15 8.2H21C21.8 8.2 22.5 8.9 22.5 9.7V19.5C22.5 20.3 21.8 21 21 21H6C5.2 21 4.5 20.3 4.5 19.5V8C4.5 7.2 5.2 6.5 6 6.5Z");
+    fill: var(--zen-tweaks-foldericon-fill) !important;
+  }
+
+  & rect.front {
+    x: 4.5px;
+    y: 8.2px;
+    width: 18px;
+    height: 12.8px;
+    rx: 1.5px;
+    fill: var(--zen-tweaks-foldericon-fill) !important;
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+
+  & .icon image {
+    fill: var(--zen-tweaks-foldericon-mark) !important;
+  }
+
+  & .dots {
+    fill: var(--zen-tweaks-foldericon-mark) !important;
+  }
+
+  /* Open: back stays put and dims, front flap tilts forward */
+  &[state="open"] path.back {
+    transform: none !important;
+    fill: color-mix(in srgb, var(--zen-tweaks-foldericon-fill) 55%, transparent) !important;
+  }
+
+  &[state="open"] rect.front {
+    transform: translateX(-1px) skewX(-14deg) scaleY(0.74) !important;
+  }
+
+  &[state="open"] :is(.icon, .dots) {
+    transform: translate(0.4px, 1px) !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & :is(.back, .front, .icon, .dots) {
+      transition: none !important;
+    }
+  }
+}
+
+/* 3. Folder background */
+:root[zen-tweaks-folderbg-enabled="true"] #navigator-toolbox zen-folder {
+  background-color: var(
+    --zen-tweaks-folderbg-color,
+    color-mix(in srgb, var(--zen-primary-color, currentColor) 14%, transparent)
+  );
+  border-radius: var(--zen-tweaks-folderbg-radius, 12px);
+}
