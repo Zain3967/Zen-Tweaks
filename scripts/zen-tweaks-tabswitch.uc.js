@@ -72,7 +72,7 @@
       }
       if (!target || target.classList.contains("zen-glance-background")) return;
       if (gBrowser.tabpanels.getAttribute("zen-split-view") === "true") return;
-      play(target);
+      play(target.querySelector(":scope > .browserContainer") || target);
     };
     frame = requestAnimationFrame(check);
   };
