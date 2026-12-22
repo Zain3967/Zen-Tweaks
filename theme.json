@@ -4,8 +4,8 @@
   "description": "A growing collection of small, switchable tweaks for Zen Browser.",
   "homepage": "https://github.com/Zain3967/Zen-Tweaks",
   "author": "Zain3967",
-  "version": "1.9.0",
-  "updatedAt": "2026-12-22",
+  "version": "1.10.0",
+"updatedAt": "2026-12-22",
   "createdAt": "2026-12-19",
   "style": {
     "chrome": "chrome.css"
@@ -45,6 +45,9 @@
   "include": ["chrome://browser/content/browser.xhtml"]
     },
     "scripts/zen-tweaks-iconsize.uc.js": { 
+  "include": ["chrome://browser/content/browser.xhtml"] 
+    },
+    "scripts/zen-tweaks-tabswitch.uc.js": { 
   "include": ["chrome://browser/content/browser.xhtml"] 
     }
   },
