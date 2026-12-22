@@ -576,7 +576,7 @@
   "defaultValue": "",
   "placeholder": "Milliseconds (empty: animation's own timing)"
 },
-    {
+  {
     "type": "checkbox",
     "property": "zen-tweaks-spaceheader-hidden",
     "label": "Hide the workspace header (expand the workspace first)",
@@ -585,13 +585,13 @@
   {
     "type": "checkbox",
     "property": "zen-tweaks-foldericon-enabled",
-    "label": "Use the solid animated folder icon",
+    "label": "Recolor the folder icon",
     "defaultValue": false
   },
   {
     "type": "string",
     "property": "zen-tweaks-foldericon-color",
-    "label": "Folder icon color (empty uses the text color)",
+    "label": "Folder icon color (empty uses the accent color)",
     "placeholder": "e.g. #RRGGBB, rgb(…) or var(--zen-primary-color)"
   },
   {
@@ -611,5 +611,17 @@
     "property": "zen-tweaks-folderbg-radius",
     "label": "Folder background corner radius",
     "placeholder": "Default: 12px"
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-tweaks-folderstrip-enabled",
+    "label": "Show a strip beside open folders",
+    "defaultValue": false
+  },
+  {
+    "type": "string",
+    "property": "zen-tweaks-folderstrip-color",
+    "label": "Folder strip color (empty uses the accent color)",
+    "placeholder": "e.g. #RRGGBB, rgb(…) or var(--zen-primary-color)"
   }
 ]
