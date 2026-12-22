@@ -14,27 +14,21 @@
   --zen-folder-stroke: color-mix(in srgb, var(--zen-tweaks-foldericon-base) 55%, CanvasText);
 }
 
-/* 3. Folder background */
-:root[zen-tweaks-folderbg-enabled="true"] #navigator-toolbox zen-folder {
-  background-color: var(
-    --zen-tweaks-folderbg-color,
-    color-mix(in srgb, var(--zen-primary-color, currentColor) 14%, transparent)
-  ) !important;
+/* 3. Folder header pill */
+:root[zen-tweaks-folderbg-enabled="true"] #navigator-toolbox zen-folder > .tab-group-label-container {
+  background: transparent !important;
   border-radius: var(--zen-tweaks-folderbg-radius, 12px) !important;
 
-  &:not([collapsed]) {
-    padding-bottom: 5px !important;
-  }
-
-  & > .tab-group-label-container,
-  & > .tab-group-label-container::before {
+  &::before {
+    background: var(
+      --zen-tweaks-folderbg-color,
+      color-mix(in srgb, var(--zen-primary-color, currentColor) 14%, transparent)
+    ) !important;
     border-radius: var(--zen-tweaks-folderbg-radius, 12px) !important;
   }
 
-  /* Stop the header row painting a second layer (hover still shows) */
-  & > .tab-group-label-container:not(:hover),
-  & > .tab-group-label-container:not(:hover)::before {
-    background: transparent !important;
+  &:hover::before {
+    filter: brightness(1.2);
   }
 }
 
