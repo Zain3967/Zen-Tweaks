@@ -42,8 +42,8 @@
     const typed = Services.prefs.getStringPref(`${PREFIX}time`, "").trim().match(/^(\d+)\s*(ms)?$/i);
     const time = typed ? Number(typed[1]) : 0;
     const duration = time >= 50 && time <= 3000 ? time : defaultTime;
-
     const to = Object.fromEntries(Object.keys(from).map((key) => [key, END[key]]));
+    animation = target.animate([from, to], { duration, easing });
   };
 
   const onSelect = () => {
