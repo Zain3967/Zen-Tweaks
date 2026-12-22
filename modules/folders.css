@@ -16,19 +16,20 @@
 
 /* 3. Folder header pill */
 :root[zen-tweaks-folderbg-enabled="true"] #navigator-toolbox zen-folder > .tab-group-label-container {
-  background: transparent !important;
+  background: var(
+    --zen-tweaks-folderbg-color,
+    color-mix(in srgb, var(--zen-primary-color, currentColor) 14%, transparent)
+  ) !important;
   border-radius: var(--zen-tweaks-folderbg-radius, 12px) !important;
 
   &::before {
-    background: var(
-      --zen-tweaks-folderbg-color,
-      color-mix(in srgb, var(--zen-primary-color, currentColor) 14%, transparent)
-    ) !important;
+    background: transparent !important;
+    box-shadow: none !important;
     border-radius: var(--zen-tweaks-folderbg-radius, 12px) !important;
   }
 
   &:hover::before {
-    filter: brightness(1.2);
+    background: color-mix(in srgb, currentColor 8%, transparent) !important;
   }
 }
 
