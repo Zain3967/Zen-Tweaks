@@ -4,9 +4,9 @@
   "description": "A growing collection of small, switchable tweaks for Zen Browser.",
   "homepage": "https://github.com/Zain3967/Zen-Tweaks",
   "author": "Zain3967",
-  "version": "1.7.1",
+  "version": "1.9.0",
+  "updatedAt": "2026-12-22",
   "createdAt": "2026-12-19",
-  "updatedAt": "2026-12-21T22:00:00Z",
   "style": {
     "chrome": "chrome.css"
   },
@@ -43,7 +43,10 @@
     },
     "scripts/zen-tweaks-values.uc.js": {
   "include": ["chrome://browser/content/browser.xhtml"]
-}
+    },
+    "scripts/zen-tweaks-iconsize.uc.js": { 
+  "include": ["chrome://browser/content/browser.xhtml"] 
+    }
   },
   "preferences": "preferences.json",
   "readme": "https://raw.githubusercontent.com/Zain3967/Zen-Tweaks/refs/heads/main/README.md",
