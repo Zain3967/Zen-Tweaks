@@ -1,7 +1,7 @@
 /* Zen Tweaks - domain only and text alignment while the urlbar is not focused */
 .zen-tweaks-urlbardomain-label { display: none; }
 
-:root[zen-tweaks-urlbardomain-enabled="true"] #urlbar[zen-tweaks-urlbardomain-ready]:not([focused], [open])[pageproxystate="valid"] {
+:root[zen-tweaks-urlbardomain-enabled="true"]:not([inDOMFullscreen]) #urlbar[zen-tweaks-urlbardomain-ready]:not([focused], [open])[pageproxystate="valid"] {
   & .urlbar-input-box { position: relative; }
   & .urlbar-input { opacity: 0 !important; }
   & .zen-tweaks-urlbardomain-label {
