@@ -661,5 +661,17 @@
     "label": "Scrollbar thickness (px)",
     "defaultValue": "",
     "placeholder": "Empty: Zen default"
+  },
+  {
+    "type": "text",
+    "label": "Zoom",
+    "margin": "30px 0 15px 0",
+    "size": "20px"
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-tweaks-zoomlock-enabled",
+    "label": "Lock zoom against Ctrl+scroll",
+    "defaultValue": true
   }
 ]
