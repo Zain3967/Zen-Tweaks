@@ -8,7 +8,8 @@
   "updatedAt": "2026-12-23",
   "createdAt": "2026-12-19",
   "style": {
-    "chrome": "chrome.css"
+    "chrome": "chrome.css",
+    "content": "content.css"
   },
   "scripts": {
     "scripts/zen-tweaks-core.uc.js": {
