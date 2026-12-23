@@ -1,0 +1,13 @@
+/* Zen Tweaks: minimal scrollbar for web pages, Settings and extension pages */
+@media -moz-pref("zen-tweaks-scrollbar-enabled") {
+  /* low priority, so pages that hide or restyle their scrollbar width keep it */
+  :where(:root, :root *) {
+    scrollbar-width: thin;
+  }
+
+  :root,
+  :root * {
+    /* thumb, then track; currentColor covers pages without Zen's variables */
+    scrollbar-color: color-mix(in srgb, var(--zen-primary-color, currentColor) 45%, transparent) transparent !important;
+  }
+}
