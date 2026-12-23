@@ -1,9 +1,9 @@
 [
   {
     "type": "text",
-    "label": "URL bar",
-    "margin": "30px 0 15px 0",
-    "size": "20px"
+    "label": "**URL bar**",
+    "size": "20px",
+    "margin": "30px 0 15px 0"
   },
   {
     "type": "checkbox",
@@ -70,8 +70,17 @@
   {
     "type": "string",
     "property": "zen-tweaks-caret-custom-color",
-    "label": "Custom caret color (won’t work unless Caret color is set to Custom)",
-    "placeholder": "e.g. var(--zen-primary-color)"
+    "label": "Custom caret color",
+    "placeholder": "e.g. var(--zen-primary-color)",
+    "conditions": [
+      {
+        "if": {
+          "property": "zen-tweaks-caret-color-source",
+          "value": "custom"
+        }
+      }
+    ],
+    "border": "value"
   },
   {
     "type": "checkbox",
@@ -166,8 +175,16 @@
   {
     "type": "string",
     "property": "zen-tweaks-urlbarblur-amount",
-    "label": "Page blur strength (won’t work unless blur is set to Blur the page behind)",
-    "placeholder": "e.g. 14px"
+    "label": "Page blur strength",
+    "placeholder": "e.g. 14px",
+    "conditions": [
+      {
+        "if": {
+          "property": "zen-tweaks-urlbarblur-mode",
+          "value": "page"
+        }
+      }
+    ]
   },
   {
     "type": "checkbox",
@@ -191,7 +208,8 @@
     "type": "string",
     "property": "zen-tweaks-urlbarrows-color",
     "label": "Suggestion highlight color, shown as a light tint",
-    "placeholder": "e.g. var(--toolbar-color)"
+    "placeholder": "e.g. var(--toolbar-color)",
+    "border": "value"
   },
   {
     "type": "checkbox",
@@ -258,14 +276,22 @@
   {
     "type": "string",
     "property": "zen-tweaks-urlbartext-custom",
-    "label": "Custom text (won't work unless Address bar text is set to Custom)",
-    "placeholder": "e.g. Where to?"
+    "label": "Custom text",
+    "placeholder": "e.g. Where to?",
+    "conditions": [
+      {
+        "if": {
+          "property": "zen-tweaks-urlbartext-mode",
+          "value": "custom"
+        }
+      }
+    ]
   },
   {
     "type": "text",
-    "label": "Tabs",
-    "margin": "30px 0 15px 0",
-    "size": "20px"
+    "label": "**Tabs**",
+    "size": "20px",
+    "margin": "30px 0 15px 0"
   },
   {
     "type": "checkbox",
@@ -352,8 +378,17 @@
   {
     "type": "string",
     "property": "zen-tweaks-splitborder-custom-color",
-    "label": "Custom border color (won’t work unless border color is set to Custom)",
-    "placeholder": "e.g. var(--toolbar-color)"
+    "label": "Custom border color",
+    "placeholder": "e.g. var(--toolbar-color)",
+    "conditions": [
+      {
+        "if": {
+          "property": "zen-tweaks-splitborder-color",
+          "value": "custom"
+        }
+      }
+    ],
+    "border": "value"
   },
   {
     "type": "checkbox",
@@ -376,10 +411,55 @@
     "placeholder": "okay, spill"
   },
   {
+    "property": "zen-tweaks-tabswitch-enabled",
+    "label": "Enable tab switching animations",
+    "type": "checkbox",
+    "defaultValue": true
+  },
+  {
+    "property": "zen-tweaks-tabswitch-style",
+    "label": "Tab switching animation",
+    "type": "dropdown",
+    "defaultValue": "bounce",
+    "options": [
+      {
+        "label": "Smooth bounce",
+        "value": "bounce"
+      },
+      {
+        "label": "Rise",
+        "value": "rise"
+      },
+      {
+        "label": "Side glide",
+        "value": "glide"
+      },
+      {
+        "label": "Zoom settle",
+        "value": "settle"
+      },
+      {
+        "label": "Drop in",
+        "value": "drop"
+      },
+      {
+        "label": "Quick fade",
+        "value": "fade"
+      }
+    ]
+  },
+  {
+    "property": "zen-tweaks-tabswitch-time",
+    "label": "Tab switching animation duration",
+    "type": "string",
+    "defaultValue": "",
+    "placeholder": "Milliseconds (empty: animation's own timing)"
+  },
+  {
     "type": "text",
-    "label": "Window and toolbar",
-    "margin": "30px 0 15px 0",
-    "size": "20px"
+    "label": "**Window and toolbar**",
+    "size": "20px",
+    "margin": "30px 0 15px 0"
   },
   {
     "type": "checkbox",
@@ -426,14 +506,22 @@
   {
     "type": "string",
     "property": "zen-tweaks-menuicon-url",
-    "label": "Custom icon URL (won’t work unless Menu button icon is set to Custom)",
+    "label": "Custom icon URL",
     "defaultValue": "",
-    "placeholder": "https://… or C:\\Icons\\menu.png"
+    "placeholder": "https://… or C:\\Icons\\menu.png",
+    "conditions": [
+      {
+        "if": {
+          "property": "zen-tweaks-menuicon-mode",
+          "value": "custom"
+        }
+      }
+    ]
   },
   {
     "type": "dropdown",
     "property": "zen-tweaks-menuicon-color",
-    "label": "Zen icon color (won’t work unless Menu button icon is set to Zen icon)",
+    "label": "Zen icon color",
     "defaultValue": "accent",
     "options": [
       {
@@ -448,13 +536,37 @@
         "label": "Custom (use the box below)",
         "value": "custom"
       }
+    ],
+    "conditions": [
+      {
+        "if": {
+          "property": "zen-tweaks-menuicon-mode",
+          "value": "zen"
+        }
+      }
     ]
   },
   {
     "type": "string",
     "property": "zen-tweaks-menuicon-custom-color",
-    "label": "Custom icon color (won’t work unless Zen icon color is set to Custom)",
-    "placeholder": "e.g. var(--toolbar-color)"
+    "label": "Custom icon color",
+    "placeholder": "e.g. var(--toolbar-color)",
+    "conditions": [
+      {
+        "if": {
+          "property": "zen-tweaks-menuicon-mode",
+          "value": "zen"
+        }
+      },
+      {
+        "if": {
+          "property": "zen-tweaks-menuicon-color",
+          "value": "custom"
+        }
+      }
+    ],
+    "operator": "AND",
+    "border": "value"
   },
   {
     "type": "checkbox",
@@ -464,9 +576,9 @@
   },
   {
     "type": "text",
-    "label": "Sidebar and Library",
-    "margin": "30px 0 15px 0",
-    "size": "20px"
+    "label": "**Sidebar and Library**",
+    "size": "20px",
+    "margin": "30px 0 15px 0"
   },
   {
     "type": "checkbox",
@@ -514,68 +626,6 @@
       }
     ]
   },
-  { "type": "text", "label": "Icon sizes", "margin": "30px 0 15px 0", "size": "20px" },
-{
-  "property": "zen-tweaks-iconsize-enabled",
-  "label": "Enable custom icon sizes",
-  "type": "checkbox",
-  "defaultValue": true
-},
-{
-  "property": "zen-tweaks-iconsize-essentials-size",
-  "label": "Essentials tab icon size",
-  "type": "string",
-  "defaultValue": "",
-  "placeholder": "Default: 16px"
-},
-{
-  "property": "zen-tweaks-iconsize-pinned-size",
-  "label": "Pinned tab icon size",
-  "type": "string",
-  "defaultValue": "",
-  "placeholder": "Default: 16px"
-},
-{
-  "property": "zen-tweaks-iconsize-normal-size",
-  "label": "Normal tab icon size",
-  "type": "string",
-  "defaultValue": "",
-  "placeholder": "Default: 16px"
-},
-{
-  "property": "zen-tweaks-iconsize-workspace-size",
-  "label": "Workspace icon size",
-  "type": "string",
-  "defaultValue": "",
-  "placeholder": "Default: 10px"
-},
-  {
-  "property": "zen-tweaks-tabswitch-enabled",
-  "label": "Enable tab switching animations",
-  "type": "checkbox",
-  "defaultValue": true
-},
-{
-  "property": "zen-tweaks-tabswitch-style",
-  "label": "Tab switching animation",
-  "type": "dropdown",
-  "defaultValue": "bounce",
-  "options": [
-  { "label": "Smooth bounce", "value": "bounce" },
-  { "label": "Rise", "value": "rise" },
-  { "label": "Side glide", "value": "glide" },
-  { "label": "Zoom settle", "value": "settle" },
-  { "label": "Drop in", "value": "drop" },
-  { "label": "Quick fade", "value": "fade" }
-]
-},
-{
-  "property": "zen-tweaks-tabswitch-time",
-  "label": "Tab switching animation duration",
-  "type": "string",
-  "defaultValue": "",
-  "placeholder": "Milliseconds (empty: animation's own timing)"
-},
   {
     "type": "checkbox",
     "property": "zen-tweaks-spaceheader-hidden",
@@ -592,7 +642,8 @@
     "type": "string",
     "property": "zen-tweaks-foldericon-color",
     "label": "Folder icon color (empty uses the accent color)",
-    "placeholder": "e.g. #RRGGBB, rgb(…) or var(--zen-primary-color)"
+    "placeholder": "e.g. #RRGGBB, rgb(…) or var(--zen-primary-color)",
+    "border": "value"
   },
   {
     "type": "checkbox",
@@ -604,7 +655,8 @@
     "type": "string",
     "property": "zen-tweaks-folderbg-color",
     "label": "Folder background color (empty uses a light accent tint)",
-    "placeholder": "e.g. #RRGGBB, rgb(…) or var(--zen-primary-color)"
+    "placeholder": "e.g. #RRGGBB, rgb(…) or var(--zen-primary-color)",
+    "border": "value"
   },
   {
     "type": "string",
@@ -622,9 +674,56 @@
     "type": "string",
     "property": "zen-tweaks-folderstrip-color",
     "label": "Folder strip color (empty uses the accent color)",
-    "placeholder": "e.g. #RRGGBB, rgb(…) or var(--zen-primary-color)"
+    "placeholder": "e.g. #RRGGBB, rgb(…) or var(--zen-primary-color)",
+    "border": "value"
   },
-    {
+  {
+    "type": "text",
+    "label": "**Icon sizes**",
+    "size": "20px",
+    "margin": "30px 0 15px 0"
+  },
+  {
+    "property": "zen-tweaks-iconsize-enabled",
+    "label": "Enable custom icon sizes",
+    "type": "checkbox",
+    "defaultValue": true
+  },
+  {
+    "property": "zen-tweaks-iconsize-essentials-size",
+    "label": "Essentials tab icon size",
+    "type": "string",
+    "defaultValue": "",
+    "placeholder": "Default: 16px"
+  },
+  {
+    "property": "zen-tweaks-iconsize-pinned-size",
+    "label": "Pinned tab icon size",
+    "type": "string",
+    "defaultValue": "",
+    "placeholder": "Default: 16px"
+  },
+  {
+    "property": "zen-tweaks-iconsize-normal-size",
+    "label": "Normal tab icon size",
+    "type": "string",
+    "defaultValue": "",
+    "placeholder": "Default: 16px"
+  },
+  {
+    "property": "zen-tweaks-iconsize-workspace-size",
+    "label": "Workspace icon size",
+    "type": "string",
+    "defaultValue": "",
+    "placeholder": "Default: 10px"
+  },
+  {
+    "type": "text",
+    "label": "**Scrollbar**",
+    "size": "20px",
+    "margin": "30px 0 15px 0"
+  },
+  {
     "type": "checkbox",
     "property": "zen-tweaks-scrollbar-enabled",
     "label": "Use a minimal scrollbar with a transparent track",
@@ -636,9 +735,18 @@
     "label": "Scrollbar color",
     "defaultValue": "accent",
     "options": [
-      { "label": "Accent color", "value": "accent" },
-      { "label": "Text color", "value": "text" },
-      { "label": "Custom (use the box below)", "value": "custom" }
+      {
+        "label": "Accent color",
+        "value": "accent"
+      },
+      {
+        "label": "Text color",
+        "value": "text"
+      },
+      {
+        "label": "Custom (use the box below)",
+        "value": "custom"
+      }
     ]
   },
   {
@@ -646,7 +754,16 @@
     "property": "zen-tweaks-scrollbar-custom",
     "label": "Custom scrollbar color",
     "defaultValue": "",
-    "placeholder": "e.g. #RRGGBB or rgb(…)"
+    "placeholder": "e.g. #RRGGBB or rgb(…)",
+    "conditions": [
+      {
+        "if": {
+          "property": "zen-tweaks-scrollbar-color",
+          "value": "custom"
+        }
+      }
+    ],
+    "border": "value"
   },
   {
     "type": "string",
@@ -664,9 +781,9 @@
   },
   {
     "type": "text",
-    "label": "Zoom",
-    "margin": "30px 0 15px 0",
-    "size": "20px"
+    "label": "**Zoom**",
+    "size": "20px",
+    "margin": "30px 0 15px 0"
   },
   {
     "type": "checkbox",
