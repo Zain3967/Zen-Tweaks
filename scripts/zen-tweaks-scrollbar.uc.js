@@ -36,7 +36,7 @@
 
     return `
       :root, :root * { scrollbar-color: ${thumb(rest)} !important; }
-      :root:hover, :root *:hover { scrollbar-color: ${thumb(Math.min(rest + 35, 100))} !important; }
+            :root:hover, :root *:hover { scrollbar-color: ${thumb(Math.round(Math.min(rest * 1.4, 100)))} !important; }
       @media (prefers-reduced-motion: no-preference) {
         :where(:root, :root *) { transition: scrollbar-color 0.25s ease; }
       }`;
