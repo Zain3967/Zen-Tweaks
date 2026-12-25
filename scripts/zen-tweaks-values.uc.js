@@ -21,6 +21,8 @@
     "folderbg-color": ["color", ""],
     "folderbg-radius": ["width", "px"],
     "folderstrip-color": ["color", ""],
+    "exticons-custom-color": ["color", ""],
+    "exticons-intensity": ["opacity", "%"],
   };
   const root = document.documentElement;
 
