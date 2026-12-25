@@ -4,7 +4,7 @@
   "description": "A growing collection of small, switchable tweaks for Zen Browser.",
   "homepage": "https://github.com/Zain3967/Zen-Tweaks",
   "author": "Zain3967",
-  "version": "1.19.0",
+  "version": "1.20.0",
   "updatedAt": "2026-12-25",
   "createdAt": "2026-12-19",
   "style": {
@@ -55,7 +55,10 @@
   "include": ["chrome://browser/content/browser.xhtml"]
     },
     "scripts/zen-tweaks-zoomlock.uc.js": {
-  "include": ["chrome://browser/content/browser.xhtml"]
+      "include": ["chrome://browser/content/browser.xhtml"]
+    },
+    "scripts/zen-tweaks-tooltips.uc.js": {
+      "include": ["chrome://browser/content/browser.xhtml"]
     }
   },
   "preferences": "preferences.json",
