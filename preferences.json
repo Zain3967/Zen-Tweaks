@@ -625,6 +625,55 @@
     "label": "Keep the Close button visible in mod settings",
     "defaultValue": true
   },
+    {
+    "type": "checkbox",
+    "property": "zen-tweaks-menuhover-enabled",
+    "label": "Recolor the hovered menu item",
+    "defaultValue": false
+  },
+  {
+    "type": "dropdown",
+    "property": "zen-tweaks-menuhover-color",
+    "label": "Menu hover color",
+    "defaultValue": "accent",
+    "options": [
+      { "label": "Accent color", "value": "accent" },
+      { "label": "Text color", "value": "text" },
+      { "label": "Custom (use the box below)", "value": "custom" }
+    ]
+  },
+  {
+    "type": "string",
+    "property": "zen-tweaks-menuhover-custom-color",
+    "label": "Custom hover color",
+    "placeholder": "e.g. var(--zen-primary-color)",
+    "conditions": [
+      { "if": { "property": "zen-tweaks-menuhover-color", "value": "custom" } }
+    ],
+    "border": "value"
+  },
+  {
+    "type": "dropdown",
+    "property": "zen-tweaks-menuhover-textcolor",
+    "label": "Hovered text and icon color",
+    "defaultValue": "dark",
+    "options": [
+      { "label": "Dark", "value": "dark" },
+      { "label": "Accent color", "value": "accent" },
+      { "label": "Text color", "value": "text" },
+      { "label": "Custom (use the box below)", "value": "custom" }
+    ]
+  },
+  {
+    "type": "string",
+    "property": "zen-tweaks-menuhover-custom-textcolor",
+    "label": "Custom text and icon color",
+    "placeholder": "e.g. var(--toolbar-color)",
+    "conditions": [
+      { "if": { "property": "zen-tweaks-menuhover-textcolor", "value": "custom" } }
+    ],
+    "border": "value"
+  },
   {
     "type": "text",
     "label": "**Sidebar and Library**",
