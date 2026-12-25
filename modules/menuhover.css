@@ -46,3 +46,10 @@
     stroke: none;
   }
 }
+/* Menu text follows Zen's color instead of the Windows menu color */
+@media -moz-pref("zen-tweaks-menutext-enabled") {
+  menupopup {
+    --panel-text-color: var(--arrowpanel-color) !important;
+    color: var(--arrowpanel-color) !important;
+  }
+}
