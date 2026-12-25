@@ -23,6 +23,8 @@
     "folderstrip-color": ["color", ""],
     "exticons-custom-color": ["color", ""],
     "exticons-intensity": ["opacity", "%"],
+    "menuhover-custom-color": ["color", ""],
+    "menuhover-custom-textcolor": ["color", ""],
   };
   const root = document.documentElement;
 
