@@ -1,0 +1,65 @@
+/* Zen Tweaks - rounded, borderless style for Firefox's confirm prompts */
+@-moz-document url-prefix("chrome://global/content/commonDialog.xhtml") {
+  @media -moz-pref("zen-tweaks-dialog-enabled") {
+    :root,
+    #commonDialog {
+      appearance: none !important;
+      background-color: var(--panel-background-color, Canvas) !important;
+      color: var(--arrowpanel-color, CanvasText) !important;
+    }
+
+    /* no title bar, so the window is dragged by its background */
+    #commonDialog {
+      padding: 20px !important;
+      -moz-window-dragging: drag;
+    }
+
+    #infoBody,
+    #commonDialog input,
+    #commonDialog checkbox,
+    #commonDialog::part(dialog-button) {
+      -moz-window-dragging: no-drag;
+    }
+
+    #infoTitle {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    #commonDialog input {
+      border: none;
+      border-radius: 10px;
+      padding: 6px 10px;
+      background: color-mix(in srgb, currentColor 10%, transparent);
+      color: inherit;
+    }
+
+    #commonDialog::part(dialog-button) {
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      min-width: 88px;
+      padding: 6px 20px;
+      background: color-mix(in srgb, currentColor 10%, transparent);
+      color: inherit;
+      transition: background-color 0.2s, filter 0.2s;
+    }
+
+    #commonDialog::part(dialog-button):hover {
+      background: color-mix(in srgb, currentColor 18%, transparent);
+    }
+
+    #commonDialog::part(zen-tweaks-dialog-default) {
+      background: var(--zen-primary-color, SelectedItem);
+      color: var(--ctp-crust, Canvas);
+    }
+
+    #commonDialog::part(zen-tweaks-dialog-default):hover {
+      filter: brightness(1.1);
+    }
+
+    #commonDialog::part(dialog-button):disabled {
+      opacity: 0.4;
+    }
+  }
+}
