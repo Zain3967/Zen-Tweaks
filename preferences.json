@@ -619,6 +619,12 @@
     "label": "Use the styled tooltip for all toolbar buttons",
     "defaultValue": false
   },
+    {
+    "type": "checkbox",
+    "property": "zen-tweaks-stickyclose-enabled",
+    "label": "Keep the Close button visible in mod settings",
+    "defaultValue": true
+  },
   {
     "type": "text",
     "label": "**Sidebar and Library**",
