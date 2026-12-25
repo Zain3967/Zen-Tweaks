@@ -1,0 +1,45 @@
+/* Zen Tweaks - tint over toolbar extension icons.
+   The tint is masked with each extension's own icon, so it follows its shape. */
+:root {
+  --zen-tweaks-exticons-tint: var(--zen-primary-color, currentColor);
+}
+:root:has([zen-tweaks-exticons-color="text"]) {
+  --zen-tweaks-exticons-tint: var(--toolbar-color, currentColor);
+}
+:root:has([zen-tweaks-exticons-color="custom"]) {
+  --zen-tweaks-exticons-tint: var(--zen-tweaks-exticons-custom-color, var(--zen-primary-color, currentColor));
+}
+
+:root[zen-tweaks-exticons-enabled="true"] toolbar .webextension-browser-action > .toolbarbutton-badge-stack {
+  &::after {
+    content: "";
+    grid-area: 1 / 1;
+    place-self: center;
+    width: 16px;
+    height: 16px;
+    background-color: var(--zen-tweaks-exticons-tint);
+    mask: var(--webextension-toolbar-image) center / contain no-repeat;
+    opacity: var(--zen-tweaks-exticons-intensity, 60%);
+    pointer-events: none;
+    transition: filter 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  /* keep the badge above the tint */
+  > .toolbarbutton-badge {
+    z-index: 1;
+  }
+}
+
+/* Hover: fade the tint, or remove it when the checkbox is on */
+:root[zen-tweaks-exticons-enabled="true"] toolbar .webextension-browser-action:hover > .toolbarbutton-badge-stack::after {
+  filter: opacity(0.35);
+}
+:root[zen-tweaks-exticons-enabled="true"][zen-tweaks-exticons-hoverclear="true"] toolbar .webextension-browser-action:hover > .toolbarbutton-badge-stack::after {
+  filter: opacity(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[zen-tweaks-exticons-enabled="true"] toolbar .webextension-browser-action > .toolbarbutton-badge-stack::after {
+    transition: none;
+  }
+}
