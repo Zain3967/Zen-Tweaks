@@ -1,0 +1,21 @@
+/* Zen Tweaks - keep the Close button visible in Sine's mod settings.
+   -moz-pref reads the checkbox directly, because the settings page
+   doesn't get the attributes set on the browser window. */
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings") {
+  @media -moz-pref("zen-tweaks-stickyclose-enabled") {
+    /* the top space moves into the bar, so nothing shows through above it.
+       !important beats Sine's !important padding */
+    dialog.sineItemPreferenceDialog {
+      padding-top: 0 !important;
+    }
+
+    dialog.sineItemPreferenceDialog > .sineItemPreferenceDialogTopBar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding-top: 20px;
+      background: inherit;
+      backdrop-filter: blur(16px);
+    }
+  }
+}
