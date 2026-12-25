@@ -674,6 +674,18 @@
     ],
     "border": "value"
   },
+    {
+    "type": "checkbox",
+    "property": "zen-tweaks-menutext-enabled",
+    "label": "Use Zen's text color in menus",
+    "defaultValue": true
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-tweaks-dialog-enabled",
+    "label": "Restyle prompt windows and remove their title bar",
+    "defaultValue": true
+  },
   {
     "type": "text",
     "label": "**Sidebar and Library**",
