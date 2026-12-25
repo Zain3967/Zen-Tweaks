@@ -1,0 +1,48 @@
+/* Zen Tweaks - hovered menu item colors.
+   !important is needed to beat the theme mod's !important colors. */
+:root {
+  --zen-tweaks-menuhover-bg: var(--zen-primary-color, Highlight);
+  --zen-tweaks-menuhover-fg: var(--ctp-crust, Canvas);
+}
+
+/* Hover color */
+:root:has([zen-tweaks-menuhover-color="text"]) {
+  --zen-tweaks-menuhover-bg: var(--toolbar-color, CanvasText);
+}
+:root:has([zen-tweaks-menuhover-color="custom"]) {
+  --zen-tweaks-menuhover-bg: var(--zen-tweaks-menuhover-custom-color, var(--zen-primary-color, Highlight));
+}
+
+/* Text and icon color */
+:root:has([zen-tweaks-menuhover-textcolor="accent"]) {
+  --zen-tweaks-menuhover-fg: var(--zen-primary-color, Highlight);
+}
+:root:has([zen-tweaks-menuhover-textcolor="text"]) {
+  --zen-tweaks-menuhover-fg: var(--toolbar-color, CanvasText);
+}
+:root:has([zen-tweaks-menuhover-textcolor="custom"]) {
+  --zen-tweaks-menuhover-fg: var(--zen-tweaks-menuhover-custom-textcolor, var(--ctp-crust, Canvas));
+}
+
+:root[zen-tweaks-menuhover-enabled="true"] menupopup :is(menuitem, menu)[_moz-menuactive]:not([disabled]) {
+  background-color: var(--zen-tweaks-menuhover-bg) !important;
+
+  &,
+  > :not(menupopup) {
+    color: var(--zen-tweaks-menuhover-fg) !important;
+    fill: var(--zen-tweaks-menuhover-fg) !important;
+    stroke: var(--zen-tweaks-menuhover-fg) !important;
+    -moz-context-properties: fill, stroke;
+  }
+
+  > .menu-accel {
+    opacity: 0.7;
+  }
+
+  /* an open submenu must not inherit the dark text */
+  > menupopup {
+    color: var(--ctp-text, var(--toolbar-color, CanvasText));
+    fill: currentColor;
+    stroke: none;
+  }
+}
