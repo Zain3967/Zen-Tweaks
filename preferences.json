@@ -574,6 +574,45 @@
     "label": "Open the full settings page instead of the mini panel",
     "defaultValue": false
   },
+    {
+    "type": "checkbox",
+    "property": "zen-tweaks-exticons-enabled",
+    "label": "Tint the toolbar extension icons",
+    "defaultValue": false
+  },
+  {
+    "type": "dropdown",
+    "property": "zen-tweaks-exticons-color",
+    "label": "Extension icon tint color",
+    "defaultValue": "accent",
+    "options": [
+      { "label": "Accent color", "value": "accent" },
+      { "label": "Text color", "value": "text" },
+      { "label": "Custom (use the box below)", "value": "custom" }
+    ]
+  },
+  {
+    "type": "string",
+    "property": "zen-tweaks-exticons-custom-color",
+    "label": "Custom tint color",
+    "placeholder": "e.g. var(--toolbar-color)",
+    "conditions": [
+      { "if": { "property": "zen-tweaks-exticons-color", "value": "custom" } }
+    ],
+    "border": "value"
+  },
+  {
+    "type": "string",
+    "property": "zen-tweaks-exticons-intensity",
+    "label": "Tint intensity (%)",
+    "placeholder": "Default: 60"
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-tweaks-exticons-hoverclear",
+    "label": "Remove the tint completely on hover (off: only fade it)",
+    "defaultValue": false
+  },
   {
     "type": "text",
     "label": "**Sidebar and Library**",
