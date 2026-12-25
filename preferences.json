@@ -613,6 +613,12 @@
     "label": "Remove the tint completely on hover (off: only fade it)",
     "defaultValue": false
   },
+    {
+    "type": "checkbox",
+    "property": "zen-tweaks-tooltips-enabled",
+    "label": "Use the styled tooltip for all toolbar buttons",
+    "defaultValue": false
+  },
   {
     "type": "text",
     "label": "**Sidebar and Library**",
