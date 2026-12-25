@@ -60,9 +60,6 @@
     "scripts/zen-tweaks-tooltips.uc.js": {
       "include": ["chrome://browser/content/browser.xhtml"]
     },
-    "scripts/zen-tweaks-tooltips.uc.js": {
-      "include": ["chrome://browser/content/browser.xhtml"]
-    },
     "scripts/zen-tweaks-dialog.uc.js": {
       "include": ["chrome://browser/content/browser.xhtml"]
     }
