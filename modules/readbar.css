@@ -14,59 +14,38 @@
   opacity: 1 !important;
   visibility: visible !important;
 }
-/* No link hovered: show only our part, not the old URL */
+/* No link or loading text: show only the dots */
 #statuspanel[zen-tweaks-readbar-active][inactive] > #statuspanel-label {
   display: none !important;
 }
-/* Link hovered: join both parts into one pill */
+/* Text showing: join text and dots into one pill */
 #statuspanel[zen-tweaks-readbar-active]:not([inactive]) > #statuspanel-label {
-  margin-left: 0 !important;
-  border-left: none !important;
-  border-top-left-radius: 0 !important;
-  border-bottom-left-radius: 0 !important;
-}
-#statuspanel:not([inactive]) > #zen-tweaks-readbar-chip {
   margin-right: 0 !important;
   border-right: none !important;
   border-top-right-radius: 0 !important;
   border-bottom-right-radius: 0 !important;
+  padding-right: 4px !important;
+}
+/* !important: beats the look copied inline by the script */
+#statuspanel:not([inactive]) > #zen-tweaks-readbar-chip {
+  margin-left: 0 !important;
+  border-left: none !important;
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+  padding-left: 2px;
 }
 
 #zen-tweaks-readbar-chip {
   display: flex;
   align-items: center;
-  justify-content: center;
-  min-width: 30px;
   min-height: 26px;
-  padding-inline: 5px;
+  padding-inline: 10px;
   background-color: Canvas;
   animation: zen-tweaks-readbar-in 0.25s cubic-bezier(0.34, 1.4, 0.64, 1);
 }
 #zen-tweaks-readbar-chip[hidden] {
   display: none;
 }
-
-#zen-tweaks-readbar-ring {
-  width: 18px;
-  height: 18px;
-  transform: rotate(-90deg);
-}
-#zen-tweaks-readbar-ring circle {
-  fill: none;
-  stroke-width: 2.5;
-}
-.zen-tweaks-readbar-track {
-  stroke: currentColor;
-  opacity: 0.2;
-}
-.zen-tweaks-readbar-fill {
-  stroke: var(--zen-tweaks-readbar-color);
-  stroke-linecap: round;
-  stroke-dasharray: 100;
-  stroke-dashoffset: calc(100 - var(--zen-tweaks-readbar-progress, 0));
-  transition: stroke-dashoffset 0.25s ease-out;
-}
-
 #zen-tweaks-readbar-dots {
   display: flex;
   gap: 3px;
@@ -93,6 +72,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   #zen-tweaks-readbar-chip { animation: none; }
-  .zen-tweaks-readbar-fill { transition: none; }
   #zen-tweaks-readbar-dots > span { animation-name: zen-tweaks-readbar-pulse; }
 }
