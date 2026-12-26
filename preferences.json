@@ -902,5 +902,45 @@
     "property": "zen-tweaks-zoomlock-enabled",
     "label": "Lock zoom against Ctrl+scroll",
     "defaultValue": true
+  },
+  {
+    "type": "text",
+    "label": "**Status pill**",
+    "size": "20px",
+    "margin": "30px 0 15px 0"
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-tweaks-readbar-enabled",
+    "label": "Show a reading progress ring",
+    "defaultValue": true
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-tweaks-readbar-dots",
+    "label": "Show bouncing dots while a page loads",
+    "defaultValue": true
+  },
+  {
+    "type": "dropdown",
+    "property": "zen-tweaks-readbar-color",
+    "label": "Ring and dot color",
+    "defaultValue": "accent",
+    "options": [
+      { "label": "Accent color", "value": "accent" },
+      { "label": "Text color", "value": "text" },
+      { "label": "Custom (use the box below)", "value": "custom" }
+    ]
+  },
+  {
+    "type": "string",
+    "property": "zen-tweaks-readbar-custom-color",
+    "label": "Custom ring and dot color",
+    "defaultValue": "",
+    "placeholder": "e.g. #RRGGBB or rgb(…)",
+    "conditions": [
+      { "if": { "property": "zen-tweaks-readbar-color", "value": "custom" } }
+    ],
+    "border": "value"
   }
 ]
