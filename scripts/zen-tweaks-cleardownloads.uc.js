@@ -5,6 +5,8 @@
 // ==/UserScript==
 (() => {
   "use strict";
+  // Re-adding the mod runs this again: replace the previous copy.
+  try { window.__zenTweaksClearDownloads?.dispose(); } catch {}
   const GROUP_ID = "zen-tweaks-cleardownloads-group";
   const BTN_ID = "zen-tweaks-cleardownloads-button";
   const PREF_MODE = "zen-tweaks-cleardownloads-mode";
@@ -139,14 +141,24 @@
   };
 
   // The Library renders lazily, so re-check whenever the DOM changes (throttled).
-  let queued = false;
-  new MutationObserver(() => {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(() => {
-      queued = false;
+  let frame = 0;
+  const observer = new MutationObserver(() => {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
       try { inject(); } catch (e) { console.error(e); }
     });
-  }).observe(document.documentElement, { childList: true, subtree: true });
+  });
+
+  const dispose = () => {
+    observer.disconnect();
+    cancelAnimationFrame(frame);
+    document.getElementById(GROUP_ID)?.remove();
+    window.removeEventListener("unload", dispose);
+  };
+  window.__zenTweaksClearDownloads = { dispose };
+  window.addEventListener("unload", dispose, { once: true });
+
+  observer.observe(document.documentElement, { childList: true, subtree: true });
   inject();
 })();
