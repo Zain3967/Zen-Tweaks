@@ -25,6 +25,7 @@
     "exticons-intensity": ["opacity", "%"],
     "menuhover-custom-color": ["color", ""],
     "menuhover-custom-textcolor": ["color", ""],
+    "readbar-custom-color": ["color", ""],
   };
   const root = document.documentElement;
 
