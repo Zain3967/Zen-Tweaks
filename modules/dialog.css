@@ -33,41 +33,5 @@
       background: color-mix(in srgb, currentColor 10%, transparent);
       color: inherit;
     }
-
-    /* !important is needed, or Firefox's button styles win */
-    #commonDialog::part(dialog-button) {
-      appearance: none !important;
-      border: none !important;
-      border-radius: 12px !important;
-      min-width: 120px !important;
-      min-height: 36px !important;
-      margin-inline-start: 8px !important;
-      padding: 8px 1.2em !important;
-      font-size: 14px !important;
-      background: color-mix(in srgb, currentColor 8%, transparent) !important;
-      color: var(--arrowpanel-color, CanvasText) !important;
-      transition: background-color 0.2s, filter 0.2s, scale 0.2s;
-    }
-
-    #commonDialog::part(dialog-button):hover {
-      background: color-mix(in srgb, currentColor 14%, transparent) !important;
-    }
-
-    #commonDialog::part(zen-tweaks-dialog-default) {
-      background: var(--zen-primary-color, SelectedItem) !important;
-      color: var(--ctp-crust, Canvas) !important;
-    }
-
-    #commonDialog::part(zen-tweaks-dialog-default):hover {
-      filter: brightness(1.1);
-    }
-
-    #commonDialog::part(dialog-button):hover:active {
-      scale: 0.98;
-    }
-
-    #commonDialog::part(dialog-button):disabled {
-      opacity: 0.4;
-    }
   }
 }
