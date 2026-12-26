@@ -909,13 +909,7 @@
     "size": "20px",
     "margin": "30px 0 15px 0"
   },
-  {
-    "type": "checkbox",
-    "property": "zen-tweaks-readbar-enabled",
-    "label": "Show a reading progress ring",
-    "defaultValue": true
-  },
-  {
+{
     "type": "checkbox",
     "property": "zen-tweaks-readbar-dots",
     "label": "Show bouncing dots while a page loads",
@@ -924,7 +918,7 @@
   {
     "type": "dropdown",
     "property": "zen-tweaks-readbar-color",
-    "label": "Ring and dot color",
+    "label": "Loading dot color",
     "defaultValue": "accent",
     "options": [
       { "label": "Accent color", "value": "accent" },
@@ -935,7 +929,7 @@
   {
     "type": "string",
     "property": "zen-tweaks-readbar-custom-color",
-    "label": "Custom ring and dot color",
+    "label": "Custom loading dot color",
     "defaultValue": "",
     "placeholder": "e.g. #RRGGBB or rgb(…)",
     "conditions": [
